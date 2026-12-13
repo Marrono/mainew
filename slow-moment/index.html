@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="슬로우모먼트 SLOW MOMENT — 7개 언어 QR 메뉴판. 성수동 카페 시그니처 메뉴 7종." />
+<title>슬로우모먼트 SLOW MOMENT · 다국어 QR 메뉴판</title>
+<style>
+  :root {
+    --bg: #F4EAD8;
+    --surface: #FBF3E4;
+    --surface-2: #EFE2CB;
+    --text: #2B1D14;
+    --text-muted: #7E6D59;
+    --border: rgba(43, 29, 20, 0.14);
+    --accent: #8B5E34;
+    --accent-soft: rgba(139, 94, 52, 0.10);
+    --gold: #A97C48;
+    --line: #D5C3A6;
+    --hot: #8E3B21;
+    --ice: #4A6B78;
+    --shadow: 0 8px 24px rgba(43, 29, 20, 0.08);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17120E;
+      --surface: #221A13;
+      --surface-2: #2C221A;
+      --text: #F6EBDC;
+      --text-muted: #B7A48C;
+      --border: rgba(246, 235, 220, 0.14);
+      --accent: #D9A76C;
+      --accent-soft: rgba(217, 167, 108, 0.14);
+      --gold: #D9B583;
+      --line: #4A3A2A;
+      --hot: #E0865F;
+      --ice: #8FB8C6;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 18px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- LANDING SCREEN ---------- */
+  .landing {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 18px calc(36px + env(safe-area-inset-bottom));
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .crest { text-align: center; margin-bottom: 28px; }
+  .crest-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .crest h1 {
+    margin: 0;
+    font-family: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
+    font-size: clamp(30px, 7.4vw, 40px);
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    line-height: 1.16;
+  }
+  .crest .en-name {
+    margin-top: 8px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .crest .tagline {
+    margin: 18px auto 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: 'Gowun Batang', 'Nanum Myeongjo', Georgia, serif;
+    line-height: 1.7;
+  }
+  .crest .prompt {
+    margin: 14px auto 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 520px) {
+    .lang-grid { gap: 14px; }
+  }
+  .lang-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: var(--shadow);
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  }
+  .lang-btn:active { transform: scale(0.98); }
+  .lang-btn:hover { border-color: var(--accent); }
+  .lang-flag { font-size: 26px; line-height: 1; flex-shrink: 0; }
+  .lang-names { min-width: 0; }
+  .lang-native { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .lang-sub { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .lang-btn.full-row {
+    grid-column: 1 / -1;
+    justify-content: center;
+    background: var(--surface-2);
+  }
+
+  .landing-foot {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- MENU SCREEN ---------- */
+  .hidden { display: none !important; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-mini { min-width: 0; }
+  .brand-mini .title {
+    font-family: 'Gowun Batang', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-mini .sub { font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.04em; }
+  .lang-pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .hero-note {
+    margin: 18px 0 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-note p { margin: 0; font-size: 13px; color: var(--text-muted); }
+  .temp-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 14px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FBF3E4;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .card:active { transform: scale(0.99); }
+  .card:hover { border-color: var(--accent); }
+
+  .card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .badge-sig {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(43, 29, 20, 0.82);
+    color: #FBF3E4;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(6px);
+  }
+  .temp-row {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+  }
+  .temp {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 4px 8px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(251, 243, 228, 0.35);
+  }
+  .temp.hot { background: rgba(142, 59, 33, 0.86); color: #FBEFE6; }
+  .temp.ice { background: rgba(74, 107, 120, 0.86); color: #EBF4F6; }
+
+  .card-body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .dish-title {
+    margin: 0;
+    font-family: 'Gowun Batang', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .dish-ko { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .dish-price {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .dish-desc {
+    margin: 9px 0 12px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .allergens { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .chip.caff { background: transparent; border: 1px solid var(--line); }
+
+  /* ---------- SHEET ---------- */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 15, 10, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  @media (min-width: 640px) {
+    .sheet-backdrop { align-items: center; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 500px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(23, 15, 10, 0.4);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-2);
+  }
+  .sheet-content { padding: 18px 20px 22px; }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .sheet-head h2 {
+    margin: 0;
+    font-family: 'Gowun Batang', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .sheet-temp { display: flex; gap: 5px; margin-top: 8px; }
+  .sheet-temp .temp {
+    position: static;
+    backdrop-filter: none;
+    border: 1px solid currentColor;
+    background: transparent;
+  }
+  .sheet-temp .temp.hot { color: var(--hot); background: color-mix(in srgb, var(--hot) 10%, transparent); border-color: color-mix(in srgb, var(--hot) 35%, transparent); }
+  .sheet-temp .temp.ice { color: var(--ice); background: color-mix(in srgb, var(--ice) 10%, transparent); border-color: color-mix(in srgb, var(--ice) 35%, transparent); }
+  .close-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sheet-detail {
+    margin: 15px 0 16px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    letter-spacing: 0.005em;
+  }
+  .meta-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .meta-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .staff-card {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .staff-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .staff-ko {
+    font-family: 'Gowun Batang', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .staff-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+
+  .lang-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+  .lang-sheet h3 { margin: 0 0 14px; font-size: 17px; }
+  .lang-list { display: grid; gap: 8px; }
+  .lang-row {
+    appearance: none;
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-row.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: LANGUAGE SELECTOR -->
+<section id="landingScreen" class="landing">
+  <div class="crest">
+    <div class="crest-badge">Seongsu-dong · Seoul · Est. 2018</div>
+    <h1>슬로우모먼트</h1>
+    <div class="en-name">Slow Moment</div>
+    <p class="tagline">천천히 내려앉는 오후, 한 잔의 여유.</p>
+    <p class="prompt">Please select your preferred language<br>원하시는 언어를 선택해 주세요</p>
+  </div>
+
+  <div class="lang-grid" id="landingLangGrid"></div>
+
+  <div class="landing-foot">
+    QR Digital Menu · HOT / ICE · Caffeine &amp; Allergen Guide
+  </div>
+</section>
+
+<!-- SCREEN 2: LOCALIZED DIGITAL MENU -->
+<section id="menuScreen" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <div class="title" id="topTitle">슬로우모먼트</div>
+        <div class="sub" id="topSub">SLOW MOMENT · Seongsu-dong, Seoul</div>
+      </div>
+      <button class="lang-pill" id="openLangModal" type="button">
+        <span id="currentLangFlag">🇺🇸</span>
+        <span id="currentLangName">English</span>
+        <span>▾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-note">
+      <p id="heroHint">Tap any drink to see ingredients, caffeine and allergens.</p>
+      <div class="temp-legend" id="tempLegend"></div>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+</section>
+
+<!-- DISH DETAIL SHEET -->
+<div id="dishBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="sheet" id="dishSheet"></div>
+</div>
+
+<!-- LANGUAGE SWITCHER SHEET -->
+<div id="langBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="lang-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;">Select Language / 언어 선택</h3>
+      <button class="close-btn" id="closeLangModal" type="button">✕</button>
+    </div>
+    <div class="lang-list" id="modalLangList"></div>
+  </div>
+</div>
+
+<script>
+const LANGUAGES = [
+  { code: 'en', flag: '🇺🇸', native: 'English', sub: 'English' },
+  { code: 'zh', flag: '🇨🇳', native: '中文 (简体)', sub: 'Chinese' },
+  { code: 'ja', flag: '🇯🇵', native: '日本語', sub: 'Japanese' },
+  { code: 'fr', flag: '🇫🇷', native: 'Français', sub: 'French' },
+  { code: 'es', flag: '🇪🇸', native: 'Español', sub: 'Spanish' },
+  { code: 'de', flag: '🇩🇪', native: 'Deutsch', sub: 'German' },
+  { code: 'ko', flag: '🇰🇷', native: '한국어', sub: 'Korean', full: true }
+];
+
+const UI = {
+  en: {
+    sub: 'SLOW MOMENT · Seongsu-dong, Seoul',
+    hint: 'Tap any drink to see ingredients, caffeine and allergens.',
+    cats: { all: 'All Menu', signature: 'Signature', drink: 'Coffee & Tea', dessert: 'Dessert' },
+    sig: 'SIGNATURE',
+    allergenLabel: 'Contains / Dietary',
+    caffeineOn: 'Caffeine',
+    caffeineOff: 'Caffeine-free',
+    staffLabel: 'Show to Staff to Order',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Beef', pork: 'Pork', sea: 'Seafood', egg: 'Egg',
+      soy: 'Soy', sesame: 'Sesame', wheat: 'Wheat/Gluten', dairy: 'Dairy', veg: 'Vegetarian'
+    }
+  },
+  zh: {
+    sub: 'SLOW MOMENT · 首尔 圣水洞',
+    hint: '点击任意饮品，可查看原料、咖啡因与过敏原信息。',
+    cats: { all: '全部', signature: '招牌', drink: '咖啡与茶', dessert: '甜点' },
+    sig: '招牌推荐',
+    allergenLabel: '主要原料 / 过敏原',
+    caffeineOn: '含咖啡因',
+    caffeineOff: '无咖啡因',
+    staffLabel: '向店员出示即可点单',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: '牛肉', pork: '猪肉', sea: '海鲜', egg: '鸡蛋',
+      soy: '大豆', sesame: '芝麻', wheat: '小麦/麸质', dairy: '乳制品', veg: '素食友好'
+    }
+  },
+  ja: {
+    sub: 'SLOW MOMENT · ソウル 聖水洞',
+    hint: 'ドリンクをタップすると、原材料・カフェイン・アレルゲンが表示されます。',
+    cats: { all: 'すべて', signature: 'シグネチャー', drink: 'コーヒー・ティー', dessert: 'デザート' },
+    sig: '看板メニュー',
+    allergenLabel: '原材料・アレルゲン',
+    caffeineOn: 'カフェイン',
+    caffeineOff: 'カフェインなし',
+    staffLabel: 'スタッフに見せて注文',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: '牛肉', pork: '豚肉', sea: '魚介類', egg: '卵',
+      soy: '大豆', sesame: 'ごま', wheat: '小麦', dairy: '乳製品', veg: 'ベジタリアン'
+    }
+  },
+  fr: {
+    sub: 'SLOW MOMENT · Seongsu-dong, Séoul',
+    hint: 'Touchez une boisson pour voir les ingrédients, la caféine et les allergènes.',
+    cats: { all: 'Toute la carte', signature: 'Signature', drink: 'Café & Thé', dessert: 'Dessert' },
+    sig: 'SIGNATURE',
+    allergenLabel: 'Allergènes & Ingrédients',
+    caffeineOn: 'Caféine',
+    caffeineOff: 'Sans caféine',
+    staffLabel: 'Montrer au serveur',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Bœuf', pork: 'Porc', sea: 'Fruits de mer', egg: 'Œuf',
+      soy: 'Soja', sesame: 'Sésame', wheat: 'Blé/Gluten', dairy: 'Lait', veg: 'Végétarien'
+    }
+  },
+  es: {
+    sub: 'SLOW MOMENT · Seongsu-dong, Seúl',
+    hint: 'Toca una bebida para ver ingredientes, cafeína y alérgenos.',
+    cats: { all: 'Todo el menú', signature: 'Signature', drink: 'Café y Té', dessert: 'Postre' },
+    sig: 'ESPECIALIDAD',
+    allergenLabel: 'Alérgenos e Ingredientes',
+    caffeineOn: 'Cafeína',
+    caffeineOff: 'Sin cafeína',
+    staffLabel: 'Mostrar al camarero',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Ternera', pork: 'Cerdo', sea: 'Mariscos', egg: 'Huevo',
+      soy: 'Soja', sesame: 'Sésamo', wheat: 'Trigo/Gluten', dairy: 'Lácteos', veg: 'Vegetariano'
+    }
+  },
+  de: {
+    sub: 'SLOW MOMENT · Seongsu-dong, Seoul',
+    hint: 'Tippen Sie auf ein Getränk für Zutaten, Koffein und Allergene.',
+    cats: { all: 'Alle Getränke', signature: 'Signature', drink: 'Kaffee & Tee', dessert: 'Dessert' },
+    sig: 'EMPFEHLUNG',
+    allergenLabel: 'Allergene & Zutaten',
+    caffeineOn: 'Koffein',
+    caffeineOff: 'Koffeinfrei',
+    staffLabel: 'Dem Personal zeigen',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Rind', pork: 'Schwein', sea: 'Meeresfrüchte', egg: 'Ei',
+      soy: 'Soja', sesame: 'Sesam', wheat: 'Weizen/Gluten', dairy: 'Milch', veg: 'Vegetarisch'
+    }
+  },
+  ko: {
+    sub: 'SLOW MOMENT · 서울 성수동',
+    hint: '음료를 누르면 재료·카페인·알레르기 정보와 주문 확인 카드를 볼 수 있습니다.',
+    cats: { all: '전체 메뉴', signature: '시그니처', drink: '커피 · 티', dessert: '디저트' },
+    sig: '대표 메뉴',
+    allergenLabel: '포함 재료 · 알레르기',
+    caffeineOn: '카페인',
+    caffeineOff: '카페인 없음',
+    staffLabel: '직원에게 보여주기',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: '소고기', pork: '돼지고기', sea: '해산물', egg: '계란',
+      soy: '대두', sesame: '참깨', wheat: '밀', dairy: '유제품', veg: '채식 가능'
+    }
+  }
+};
+
+const DISHES = [
+  {
+    id: '01', cat: 'signature', price: '₩7,500', ko: '시그니처 크림 라떼',
+    photo: 'photos/cf-01-creamlatte.webp',
+    sig: true, temp: ['hot', 'ice'], caffeine: true, allergens: ['dairy'],
+    name: {
+      en: 'Signature Cream Latte', zh: '招牌奶油拿铁', ja: 'シグネチャークリームラテ',
+      fr: 'Latte Crème Signature', es: 'Latte Crema de la Casa', de: 'Signature Cream Latte', ko: '시그니처 크림 라떼'
+    },
+    desc: {
+      en: 'Double espresso under a thick, softly whipped cream — our house signature since 2018.',
+      zh: '双份浓缩咖啡上覆盖厚厚一层轻柔打发的鲜奶油，自 2018 年以来的招牌之作。',
+      ja: 'ダブルエスプレッソの上に、ふんわりと泡立てた生クリームを厚く重ねた看板メニュー。',
+      fr: 'Double espresso sous une épaisse crème légèrement fouettée, la signature de la maison depuis 2018.',
+      es: 'Doble espresso bajo una capa espesa de nata batida suave, la firma de la casa desde 2018.',
+      de: 'Doppelter Espresso unter einer dicken Schicht locker aufgeschlagener Sahne – das Hauszeichen seit 2018.',
+      ko: '더블 에스프레소 위에 부드럽게 휘핑한 생크림을 두껍게 올린, 2018년부터의 시그니처.'
+    },
+    detail: {
+      en: "Our house espresso — a medium-dark blend of Brazilian and Colombian beans, pulled in 25 seconds — meets cream whipped only to a soft peak, so the coffee stays hot and the cream stays light. Expect dark cocoa and roasted hazelnut up front, then a clean caramel finish. Best taken with the butter scone, or alone at the window seat.",
+      zh: "以巴西与哥伦比亚豆拼配的中深烘焙意式浓缩（25 秒萃取）为底，搭配仅打至柔软尖角的鲜奶油，咖啡热度不散、奶油轻盈不腻。入口是黑可可与烤榛果，收尾带干净的焦糖甜。推荐配黄油司康，或一个人坐在窗边慢慢喝完。",
+      ja: "ブラジルとコロンビアのブレンドを中深煎りで25秒抽出したハウスエスプレッソに、やわらかい角の立つ程度まで泡立てた生クリームを合わせます。コーヒーは熱さを保ち、クリームは軽やか。ビターチョコレートとローストヘーゼルナッツ、最後にきれいなキャラメルの余韻。バタースコーンと、または窓際の席でひとりで。",
+      fr: "Notre espresso maison — un assemblage Brésil-Colombie de torréfaction médium-foncée, extrait en 25 secondes — rencontre une crème fouettée tout juste mousseuse : le café reste chaud, la crème reste légère. Cacao noir et noisette torréfiée en attaque, finale caramel nette. À prendre avec le scone au beurre, ou seul près de la fenêtre.",
+      es: "Nuestro espresso de la casa —mezcla de Brasil y Colombia de tueste medio-oscuro, extraído en 25 segundos— se corona con nata montada apenas firme: el café sigue caliente y la crema queda ligera. Cacao amargo y avellana tostada al inicio, final limpio de caramelo. Mejor con el scone de mantequilla o sola junto a la ventana.",
+      de: "Unser Haus-Espresso – eine mitteldunkle Mischung aus Brasilien und Kolumbien, in 25 Sekunden gezogen – trifft auf Sahne, die nur bis zur weichen Spitze geschlagen ist: Der Kaffee bleibt heiß, die Sahne leicht. Dunkler Kakao und geröstete Haselnuss im Auftakt, danach ein klarer Karamellabgang. Am besten zum Butter-Scone.",
+      ko: "브라질·콜롬비아 원두를 중강배전한 하우스 에스프레소를 25초에 내리고, 부드러운 봉우리까지만 휘핑한 생크림을 두껍게 올립니다. 커피는 뜨겁게, 크림은 가볍게 남는 것이 이 잔의 핵심입니다. 다크 코코아와 구운 헤이즐넛 향이 먼저 오고 깔끔한 캐러멜 단맛으로 마무리되며, 버터 스콘과 함께일 때 가장 좋습니다."
+    }
+  },
+  {
+    id: '02', cat: 'signature', price: '₩8,000', ko: '흑임자 아인슈페너',
+    photo: 'photos/cf-02-einspanner.webp',
+    sig: true, temp: ['ice'], caffeine: true, allergens: ['dairy', 'sesame'],
+    name: {
+      en: 'Black Sesame Einspänner', zh: '黑芝麻维也纳咖啡', ja: '黒ごまアインシュペナー',
+      fr: 'Einspänner au Sésame Noir', es: 'Einspänner de Sésamo Negro', de: 'Schwarzer-Sesam-Einspänner', ko: '흑임자 아인슈페너'
+    },
+    desc: {
+      en: 'Cold espresso under a thick crown of black sesame cream — savory, nutty, quietly sweet.',
+      zh: '冰浓缩咖啡上覆盖厚厚一层黑芝麻奶油，咸香、坚果感与克制的甜。',
+      ja: '冷たいエスプレッソの上に、黒ごまクリームをたっぷりと。香ばしく、甘さは控えめ。',
+      fr: 'Espresso froid sous une épaisse couronne de crème au sésame noir — torréfié, noisetté, discrètement sucré.',
+      es: 'Espresso frío bajo una corona espesa de crema de sésamo negro: tostado, a nuez y apenas dulce.',
+      de: 'Kalter Espresso unter einer dicken Krone aus schwarzem Sesam – röstig, nussig, leise süß.',
+      ko: '차갑게 내린 에스프레소 위에 흑임자 크림을 두껍게 올린, 고소하고 은은하게 단 한 잔.'
+    },
+    detail: {
+      en: "Roasted black sesame is ground fresh each morning and folded into lightly sweetened cream, which sits thick over a double shot poured cold. The first sip is savory and toasty, almost like sesame oil on rice, before the coffee's acidity comes through underneath. Stir once, slowly, and the whole glass turns into a soft, nutty latte. Pairs beautifully with the tiramisu.",
+      zh: "每日清晨现磨的炒黑芝麻拌入微甜奶油，厚厚地覆在双份冰浓缩之上。第一口是近似麻油拌饭般的咸香与烘焙感，随后咖啡的酸质从底下透出。慢慢搅拌一次，整杯会变成柔滑的坚果拿铁。与手工提拉米苏是绝配。",
+      ja: "毎朝挽いた炒り黒ごまをほんのり甘いクリームに混ぜ、ダブルショットのアイスエスプレッソの上に厚くのせます。最初のひと口は、ごま油をかけたご飯を思わせる香ばしさと塩気、その下からコーヒーの酸が顔を出します。ゆっくり一度混ぜれば、やわらかなナッツラテに。自家製ティラミスとよく合います。",
+      fr: "Le sésame noir torréfié est moulu chaque matin et incorporé à une crème légèrement sucrée, posée épaisse sur un double shot versé froid. La première gorgée est salée et grillée, presque comme du sésame sur du riz, avant que l'acidité du café ne remonte. Un tour de cuillère lent et le verre devient un latte doux et noisetté. Parfait avec le tiramisu.",
+      es: "El sésamo negro tostado se muele cada mañana y se mezcla con crema apenas dulce, que se asienta espesa sobre un doble shot servido frío. El primer sorbo es salado y tostado, casi como sésamo sobre arroz, antes de que aparezca la acidez del café. Una vuelta lenta de cuchara lo convierte en un latte suave y a nuez. Combina con el tiramisú.",
+      de: "Gerösteter schwarzer Sesam wird jeden Morgen frisch gemahlen und in leicht gesüßte Sahne gehoben, die dick auf einem kalt ausgeschenkten Doppio liegt. Der erste Schluck ist salzig-röstig, fast wie Sesam auf Reis, dann kommt die Säure des Kaffees durch. Einmal langsam umrühren, und das Glas wird zum weichen Nuss-Latte. Perfekt zum Tiramisu.",
+      ko: "매일 아침 볶아 간 흑임자를 살짝 단 크림에 섞어, 차갑게 내린 더블 샷 위에 두껍게 앉힙니다. 첫 모금은 참기름을 얹은 밥을 닮은 고소함과 짠기가 먼저 오고, 그 아래에서 커피의 산미가 올라옵니다. 천천히 한 번 저으면 부드러운 견과 라떼가 됩니다. 수제 티라미수와 가장 잘 어울립니다."
+    }
+  },
+  {
+    id: '03', cat: 'signature', price: '₩7,800', ko: '말차 브루',
+    photo: 'photos/cf-03-matcha.webp',
+    sig: false, temp: ['hot', 'ice'], caffeine: true, allergens: ['dairy'],
+    name: {
+      en: 'Ceremonial Matcha Brew', zh: '抹茶手冲', ja: '抹茶ブリュー',
+      fr: 'Matcha Cérémonial Filtre', es: 'Matcha Ceremonial Filtrado', de: 'Ceremonial-Matcha-Brew', ko: '말차 브루'
+    },
+    desc: {
+      en: 'Uji ceremonial matcha whisked to order — over ice, or warm with milk on the side.',
+      zh: '宇治 ceremonial 抹茶现点现打，可冰饮或热饮，牛奶另附。',
+      ja: '宇治のセレモニアル抹茶をオーダーごとに点て、アイスでもホットでも。ミルクは別添え。',
+      fr: 'Matcha cérémonial d\'Uji fouetté à la commande, sur glace ou chaud, lait à part.',
+      es: 'Matcha ceremonial de Uji batido al momento, con hielo o caliente, leche aparte.',
+      de: 'Uji-Ceremonial-Matcha frisch aufgeschlagen, auf Eis oder warm, Milch separat.',
+      ko: '우지 지역 ceremonial 등급 말차를 주문 즉시 점찍어, 아이스 또는 따뜻하게. 우유는 따로 곁들입니다.'
+    },
+    detail: {
+      en: "We use a first-harvest ceremonial grade from Uji, sifted and whisked by hand with water at 80°C in a chasen bowl, then poured either over a single large ice cube or served hot. Because it is whisked, not blended, the tea keeps its bright green foam and a clean, grassy umami with almost no bitterness. Sip it before adding milk to taste the tea itself; it stands well beside the tiramisu.",
+      zh: "选用宇治头采 ceremonial 级抹茶，过筛后以 80°C 的水在茶碗中手工点茶，再倒入一颗大冰块或热饮上桌。因以茶筅点打而非搅拌机，泡沫翠绿细腻，旨味清爽带青草香，几乎没有苦涩。建议先不加奶品尝茶味，与手工提拉米苏也很相宜。",
+      ja: "宇治の一番茶セレモニアルグレードを篩にかけ、80℃の湯で茶碗に手で点てます。大きな氷ひとつに注ぐアイス、または温かいまま提供。ミキサーではなく茶筅で点てるため、鮮やかな緑の泡沫と、青草を思わせる澄んだ旨みが残り、渋みはほとんどありません。まずはミルクを加えずにどうぞ。",
+      fr: "Nous utilisons un matcha cérémonial de première cueillette d'Uji, tamisé et fouetté à la main au chasen avec une eau à 80 °C, puis versé sur un gros glaçon ou servi chaud. Fouetté et non mixé, le thé garde une mousse vert vif et un umami végétal net, presque sans amertume. Goûtez-le avant d'ajouter le lait.",
+      es: "Usamos matcha ceremonial de primera cosecha de Uji, tamizado y batido a mano con chasen y agua a 80 °C, servido sobre un hielo grande o caliente. Al batirse y no licuarse, conserva espuma verde viva y un umami vegetal limpio, casi sin amargor. Pruébelo antes de añadir la leche.",
+      de: "Wir verwenden Ceremonial-Matcha aus der ersten Uji-Ernte, gesiebt und im Chasen mit 80 °C heißem Wasser von Hand aufgeschlagen, dann auf einen großen Eiswürfel gegossen oder warm serviert. Aufgeschlagen statt gemixt, behält der Tee seinen grünen Schaum und ein klares, grasiges Umami – kaum bitter. Erst pur probieren, dann Milch.",
+      ko: "우지 첫 수확 ceremonial 등급을 체에 내려 80°C 물로 다완에서 직접 점찍습니다. 큰 얼음 한 조각 위에 붓거나 따뜻하게 내며, 믹서가 아닌 차선으로 점찍기 때문에 선명한 녹색 거품과 풀잎 같은 맑은 감칠맛이 남고 떫은맛은 거의 없습니다. 우유를 넣기 전에 먼저 맛보시길 권합니다."
+    }
+  },
+  {
+    id: '04', cat: 'drink', price: '₩7,000', ko: '유자 스파클링 티',
+    photo: 'photos/cf-06-yuja.webp',
+    sig: false, temp: ['ice'], caffeine: false, allergens: [],
+    name: {
+      en: 'Yuja Sparkling Tea', zh: '柚子气泡茶', ja: 'ゆずスパークリングティー',
+      fr: 'Thé Pétillant au Yuja', es: 'Té Espumoso de Yuja', de: 'Yuja-Sprudeltee', ko: '유자 스파클링 티'
+    },
+    desc: {
+      en: 'House yuja marmalade, cold-brewed tea and sparkling water — bright, citrusy, caffeine-free.',
+      zh: '自制柚子果酱、冷萃茶与气泡水，柑橘清爽、无咖啡因。',
+      ja: '自家製ゆずマーマレードに水出し茶と炭酸水。柑橘の香りが明るく、カフェインなし。',
+      fr: 'Marmelade de yuja maison, thé infusé à froid et eau pétillante — vif, citronné, sans caféine.',
+      es: 'Mermelada de yuja de la casa, té infusionado en frío y agua con gas: cítrico, fresco, sin cafeína.',
+      de: 'Hausgemachte Yuja-Marmelade, kalt gebrühter Tee und Sprudelwasser – frisch, zitrisch, koffeinfrei.',
+      ko: '직접 담근 유자청에 콜드브루 티와 탄산수를 더한, 상큼하고 카페인 없는 한 잔.'
+    },
+    detail: {
+      en: "Our yuja cheong is made in-house each winter from Korean yuja — sliced whole with the peel, layered with sugar and left for three weeks — so the glass carries both the floral zest and the gentle bitter edge of the pith. It is stirred with cold-brewed black tea, topped with sparkling water at the table, and served over one large cube so it stays bright to the last sip. Caffeine-free, and a fine companion to the scone.",
+      zh: "柚子清每至冬季以韩国柚子连皮切片、层层覆糖腌制三周，因此杯中既有花香般的果皮气息，也保留了白瓤的微苦。加入冷萃红茶后在上桌时注入气泡水，配一颗大冰块，直到最后一口都保持清亮。无咖啡因，很适合配黄油司康。",
+      ja: "自家製のゆずチョンは毎年冬、韓国のゆずを皮ごと薄切りにして砂糖と重ね、三週間おきます。だからグラスには花のような果皮の香りと、白いわたのほろ苦さが同居します。水出し紅茶で割り、提供時に炭酸水を注いで大きな氷をひとつ。最後まで明るい味わい。カフェインなし、スコーンとよく合います。",
+      fr: "Notre cheong de yuja est préparé chaque hiver avec des yuja coréens : fruits tranchés avec la peau, superposés au sucre et laissés trois semaines. Le verre porte donc le parfum floral du zeste et l'amertume légère du blanc. Allongé de thé noir infusé à froid, complété d'eau pétillante à table, sur un gros glaçon. Sans caféine, idéal avec le scone.",
+      es: "Nuestro cheong de yuja se prepara cada invierno con yuja coreano: fruta entera cortada con piel, azúcar por capas y tres semanas de reposo. Así la copa reúne el aroma floral de la piel y el amargor leve del albedo. Se alarga con té negro infusionado en frío y se corona con agua con gas en la mesa, sobre un hielo grande. Sin cafeína, ideal con el scone.",
+      de: "Unser Yuja-Cheong entsteht jeden Winter aus koreanischen Yuja: ganze Früchte mit Schale, in Scheiben geschnitten, mit Zucker geschichtet und drei Wochen gezogen. So trägt das Glas den blumigen Duft der Schale und die leichte Bitternis des Weißen. Mit kalt gebrühtem Schwarztee und Sprudelwasser am Tisch aufgegossen, auf einem großen Eiswürfel. Koffeinfrei.",
+      ko: "유자청은 매년 겨울 국내산 유자를 껍질째 얇게 썰어 설탕과 겹겹이 재워 3주간 숙성해 직접 담급니다. 그래서 잔에는 꽃 같은 껍질 향과 흰 속껍질의 은은한 쌉쌀함이 함께 남습니다. 콜드브루 홍차로 농도를 맞추고, 상에 낼 때 탄산수를 부어 큰 얼음 한 조각과 함께 드립니다. 카페인이 없어 버터 스콘과 잘 어울립니다."
+    }
+  },
+  {
+    id: '05', cat: 'drink', price: '₩7,200', ko: '바닐라빈 비엔나',
+    photo: 'photos/cf-07-vienna.webp',
+    sig: false, temp: ['hot', 'ice'], caffeine: true, allergens: ['dairy'],
+    name: {
+      en: 'Vanilla Bean Vienna', zh: '香草奶油咖啡', ja: 'バニラビーンズウィンナー',
+      fr: 'Vienne à la Vanille', es: 'Viena de Vainilla', de: 'Vanilla-Bean-Wiener', ko: '바닐라빈 비엔나'
+    },
+    desc: {
+      en: 'Espresso, hot milk and a spoon of Madagascar vanilla cream — soft, sweet, old-fashioned in the best way.',
+      zh: '浓缩咖啡加热牛奶与一勺马达加斯加香草奶油，柔滑甘甜，经典复古。',
+      ja: 'エスプレッソに温かいミルクとマダガスカル産バニラクリームを一匙。やわらかく甘い、古き良き味。',
+      fr: 'Espresso, lait chaud et une cuillère de crème vanille de Madagascar — doux, sucré, délicieusement rétro.',
+      es: 'Espresso, leche caliente y una cucharada de crema de vainilla de Madagascar: suave, dulce, clásico.',
+      de: 'Espresso, heiße Milch und ein Löffel Madagaskar-Vanillecreme – weich, süß, altmodisch im besten Sinn.',
+      ko: '에스프레소에 따뜻한 우유와 마다가스카르 바닐라 크림 한 스푼을 올린, 부드럽고 고전적인 한 잔.'
+    },
+    detail: {
+      en: "A traditional Vienna coffee: espresso and hot milk in roughly equal parts, finished with a spoon of cream steeped with split Madagascar vanilla pods. The vanilla is real, so it reads as custard rather than syrup, and the drink is deliberately soft — low acidity, gentle sweetness. Order it hot on a slow afternoon; it also takes the tiramisu's cocoa dust well.",
+      zh: "经典维也纳咖啡：浓缩与热牛奶近等比例调和，最后加一勺以马达加斯加香草荚浸渍的奶油。香草为真材实料，风味更接近卡仕达而非糖浆，口感刻意做得柔和——酸度低、甜度轻。适合在悠长的午后热饮。",
+      ja: "伝統的なウィンナーコーヒー。エスプレッソと温かいミルクをほぼ同量で合わせ、マダガスカル産バニラビーンズを漬け込んだクリームを一匙のせます。バニラは本物なのでシロップではなくカスタードのように香り、酸味は低く甘さは穏やか。ゆっくりした午後にホットでどうぞ。",
+      fr: "Un café viennois traditionnel : espresso et lait chaud à parts presque égales, terminé par une cuillère de crème infusée de gousses de vanille de Madagascar fendues. La vanille est véritable : on sent la crème anglaise plutôt que le sirop, et la boisson reste volontairement douce, peu acide. À commander chaud, un après-midi lent.",
+      es: "Un café vienés clásico: espresso y leche caliente a partes casi iguales, terminado con una cucharada de crema infusionada con vainas de vainilla de Madagascar abiertas. La vainilla es real, sabe a crema pastelera y no a sirope, y la bebida es deliberadamente suave, de baja acidez. Pídalo caliente en una tarde lenta.",
+      de: "Ein klassischer Wiener Kaffee: Espresso und heiße Milch zu fast gleichen Teilen, darüber ein Löffel Sahne, in der aufgeschnittene Madagaskar-Vanilleschoten gezogen haben. Die Vanille ist echt, sie schmeckt nach Vanillecreme statt Sirup, und der Drink bleibt bewusst weich – wenig Säure, sanfte Süße. An einem langsamen Nachmittag heiß bestellen.",
+      ko: "전통적인 빈나 커피입니다. 에스프레소와 따뜻한 우유를 거의 같은 비율로 섞고, 마다가스카르 바닐라 빈을 갈라 우린 크림을 한 스푼 올립니다. 바닐라가 진짜라 시럽이 아닌 커스터드처럼 느껴지고, 산미는 낮추고 단맛은 부드럽게 잡았습니다. 느린 오후에 따뜻하게 주문해 보세요."
+    }
+  },
+  {
+    id: '06', cat: 'dessert', price: '₩8,500', ko: '수제 티라미수',
+    photo: 'photos/cf-04-tiramisu.webp',
+    sig: true, temp: [], caffeine: true, allergens: ['dairy', 'egg', 'wheat'],
+    name: {
+      en: 'Homemade Tiramisu', zh: '手工提拉米苏', ja: '自家製ティラミス',
+      fr: 'Tiramisu Maison', es: 'Tiramisú Casero', de: 'Hausgemachtes Tiramisu', ko: '수제 티라미수'
+    },
+    desc: {
+      en: 'Mascarpone cream, espresso-soaked ladyfingers and a dusting of Valrhona cocoa — made fresh each morning.',
+      zh: '马斯卡彭奶油、浸满浓缩咖啡的手指饼干与法芙娜可可粉，每日清晨现做。',
+      ja: 'マスカルポーネクリームにエスプレッソを吸わせた手指餅、ヴァローナのココアを振って毎朝仕込みます。',
+      fr: 'Crème de mascarpone, biscuits imbibés d\'espresso et cacao Valrhona — préparé chaque matin.',
+      es: 'Crema de mascarpone, bizcochos bañados en espresso y cacao Valrhona, hecho cada mañana.',
+      de: 'Mascarponecreme, in Espresso getauchte Löffelbiskuits und Valrhona-Kakao – jeden Morgen frisch.',
+      ko: '마스카포네 크림과 에스프레소를 머금은 사보이아르디, 발로나 코코아를 얹어 매일 아침 만듭니다.'
+    },
+    detail: {
+      en: "Mascarpone is folded by hand with egg yolk and a little sugar rather than set with gelatine, so the texture stays light and spoonable. The ladyfingers are dipped once, quickly, in the same espresso we serve, which keeps the layers from turning soggy, and the top is dusted with Valrhona cocoa at the moment of serving. It is made in small batches each morning and usually gone by late afternoon. Best with the vanilla bean Vienna.",
+      zh: "马斯卡彭与蛋黄、少量砂糖手工拌匀，不加吉利丁定型，口感轻盈可勺取。手指饼干只在店内同款浓缩中快速浸一次，层次不塌软；上桌前才撒上法芙娜可可。每日限量清晨制作，通常下午晚些时候就会售完。配香草奶油咖啡最佳。",
+      ja: "マスカルポーネは卵黄と少量の砂糖で手作業で合わせ、ゼラチンで固めません。だから質感は軽く、スプーンですくえます。手指餅は提供しているのと同じエスプレッソに一度だけ素早く浸し、層がふやけないように。仕上げのヴァローナココアは提供直前に振ります。毎朝少量仕込みで、夕方には売り切れることも。",
+      fr: "Le mascarpone est incorporé à la main avec le jaune d'œuf et un peu de sucre, sans gélatine : la texture reste légère et se prend à la cuillère. Les biscuits sont trempés une seule fois, rapidement, dans l'espresso que nous servons, pour que les couches ne détrempent pas, et le cacao Valrhona est tamisé au moment de servir. Petites fournées chaque matin.",
+      es: "El mascarpone se mezcla a mano con yema y un poco de azúcar, sin gelatina, así que la textura queda ligera y se toma con cuchara. Los bizcochos se mojan una sola vez, rápido, en el mismo espresso que servimos, para que las capas no se ablanden, y el cacao Valrhona se espolvorea al servir. Se hace en tandas pequeñas cada mañana.",
+      de: "Mascarpone wird von Hand mit Eigelb und etwas Zucker verrührt, nicht mit Gelatine gebunden – die Textur bleibt leicht und löffelbar. Die Löffelbiskuits werden einmal kurz in denselben Espresso getaucht, den wir ausschenken, damit die Schichten nicht durchweichen; Valrhona-Kakao kommt erst beim Servieren darüber. Jeden Morgen in kleinen Chargen.",
+      ko: "마스카포네를 젤라틴 없이 노른자와 소량의 설탕으로 직접 섞어, 가볍고 숟가락으로 떠지는 질감을 냅니다. 사보이아르디는 매장에서 쓰는 같은 에스프레소에 단 한 번, 빠르게 적셔 층이 눅눅해지지 않게 하고, 발로나 코코아는 서빙 직전에 뿌립니다. 매일 아침 소량만 만들어 오후 늦게면 대개 소진됩니다."
+    }
+  },
+  {
+    id: '07', cat: 'dessert', price: '₩6,500', ko: '버터 스콘 & 잼',
+    photo: 'photos/cf-05-scone.webp',
+    sig: false, temp: [], caffeine: false, allergens: ['dairy', 'egg', 'wheat'],
+    name: {
+      en: 'Butter Scone & Jam', zh: '黄油司康配果酱', ja: 'バタースコーンとジャム',
+      fr: 'Scone au Beurre & Confiture', es: 'Scone de Mantequilla y Mermelada', de: 'Butter-Scone & Marmelade', ko: '버터 스콘 & 잼'
+    },
+    desc: {
+      en: 'Warm buttermilk scone with cultured butter, house citrus jam and clotted cream.',
+      zh: '温热白脱牛奶司康，配发酵黄油、自制柑橘果酱与凝脂奶油。',
+      ja: '温かいバターミルクスコーンに、発酵バター・自家製柑橘ジャム・クロテッドクリームを添えて。',
+      fr: 'Scone au babeurre tiède, beurre de baratte, confiture d\'agrumes maison et clotted cream.',
+      es: 'Scone tibio de suero de leche con mantequilla de cultivo, mermelada cítrica de la casa y clotted cream.',
+      de: 'Warmer Buttermilch-Scone mit Kulturbutter, hausgemachter Zitrusmarmelade und Clotted Cream.',
+      ko: '따뜻한 버터밀크 스콘에 발효버터, 직접 만든 시트러스 잼과 클로티드 크림을 곁들입니다.'
+    },
+    detail: {
+      en: "The dough is kept cold and handled as little as possible, then baked to order so the scone arrives warm with a crisp shell and a soft, steamy crumb. It comes with cultured butter, clotted cream and a jam we cook from Korean citrus and a little yuja peel, which keeps the sweetness low and the acidity bright. Split it, layer cream before jam, and take it with the signature cream latte.",
+      zh: "面团全程保持低温、尽量少揉，接单后现烤，因此外壳酥脆、内部温热柔软。随附发酵黄油、凝脂奶油，以及以韩国柑橘与少许柚子皮熬成的低糖果酱，酸度明亮。切开后先抹奶油再抹果酱，配招牌奶油拿铁最佳。",
+      ja: "生地は冷やしたまま最小限に扱い、注文ごとに焼き上げるので、外はさっくり中はほろりと温かい。発酵バター、クロテッドクリーム、韓国の柑橘とゆず皮で炊いた甘さ控えめのジャムを添えます。割ってクリームを先に、ジャムを後に。シグネチャークリームラテとどうぞ。",
+      fr: "La pâte reste froide et est travaillée le moins possible, puis cuite à la commande : le scone arrive tiède, croûte croustillante et mie vapeur. Il s'accompagne de beurre de baratte, de clotted cream et d'une confiture cuite avec des agrumes coréens et un peu de zeste de yuja, peu sucrée et vive. Coupez, crème d'abord, confiture ensuite.",
+      es: "La masa se mantiene fría y se trabaja lo mínimo, y se hornea al pedido: el scone llega tibio, con corteza crujiente y miga vaporosa. Se sirve con mantequilla de cultivo, clotted cream y una mermelada cocida con cítricos coreanos y un poco de piel de yuja, poco dulce y de acidez viva. Ábralo, crema primero y mermelada después.",
+      de: "Der Teig bleibt kalt und wird so wenig wie möglich bearbeitet, dann auf Bestellung gebacken: Der Scone kommt warm, mit knuspriger Kruste und dampfend weicher Krume. Dazu Kulturbutter, Clotted Cream und eine Marmelade aus koreanischen Zitrusfrüchten und etwas Yuja-Schale – wenig süß, lebendig sauer. Aufbrechen, erst Creme, dann Marmelade.",
+      ko: "반죽은 차갑게 유지하며 최대한 적게 만지고, 주문 후 바로 구워 겉은 바삭하고 속은 김이 오르는 결을 냅니다. 발효버터와 클로티드 크림, 국내산 감귤과 유자 껍질로 졸인 단맛 낮은 잼을 곁들입니다. 반으로 갈라 크림을 먼저, 잼을 나중에 올리고 시그니처 크림 라떼와 함께 드세요."
+    }
+  }
+];
+
+let currentLang = sessionStorage.getItem('slow_lang') || '';
+let currentCat = 'all';
+
+function tempLabel(t, only) {
+  if (t === 'hot') return 'HOT';
+  return only ? 'ICE ONLY' : 'ICE';
+}
+
+function renderTempBadges(d, extraClass) {
+  if (!d.temp || d.temp.length === 0) return '';
+  const only = d.temp.length === 1;
+  return `<div class="${extraClass}">${d.temp.map(t =>
+    `<span class="temp ${t}">${tempLabel(t, only)}</span>`).join('')}</div>`;
+}
+
+function renderLanding() {
+  const grid = document.getElementById('landingLangGrid');
+  grid.innerHTML = LANGUAGES.map(l => `
+    <button class="lang-btn ${l.full ? 'full-row' : ''}" type="button" onclick="selectLanguage('${l.code}')">
+      <span class="lang-flag">${l.flag}</span>
+      <span class="lang-names">
+        <span class="lang-native">${l.native}</span>
+        <span class="lang-sub">${l.sub}</span>
+      </span>
+    </button>
+  `).join('');
+}
+
+function selectLanguage(code) {
+  currentLang = code;
+  sessionStorage.setItem('slow_lang', code);
+  document.documentElement.lang = code;
+  document.getElementById('landingScreen').classList.add('hidden');
+  document.getElementById('menuScreen').classList.remove('hidden');
+  document.getElementById('langBackdrop').classList.add('hidden');
+  renderMenu();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderMenu() {
+  const t = UI[currentLang] || UI.en;
+  const langObj = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES[0];
+  document.getElementById('topSub').textContent = t.sub;
+  document.getElementById('currentLangFlag').textContent = langObj.flag;
+  document.getElementById('currentLangName').textContent = langObj.native;
+  document.getElementById('heroHint').textContent = t.hint;
+
+  document.getElementById('tempLegend').innerHTML = `
+    <span class="temp hot">HOT</span>
+    <span class="temp ice">ICE</span>
+  `;
+
+  const cats = Object.entries(t.cats);
+  document.getElementById('categoryTabs').innerHTML = cats.map(([k, label]) => `
+    <button class="tab ${currentCat === k ? 'active' : ''}" type="button" onclick="selectCat('${k}')">${label}</button>
+  `).join('');
+
+  const items = currentCat === 'all' ? DISHES : DISHES.filter(d => d.cat === currentCat);
+  document.getElementById('menuGrid').innerHTML = items.map(d => {
+    const media = d.photo
+      ? `<img src="${d.photo}" alt="${d.name[currentLang]}" loading="lazy" decoding="async">`
+      : '';
+    const chips = d.allergens.map(a => `<span class="chip">${t.allergens[a]}</span>`).join('');
+    return `
+      <article class="card" onclick="openDish('${d.id}')">
+        <div class="card-media">
+          ${media}
+          ${d.sig ? `<span class="badge-sig">${t.sig}</span>` : ''}
+          ${renderTempBadges(d, 'temp-row')}
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div>
+              <h3 class="dish-title">${d.name[currentLang]}</h3>
+              ${currentLang !== 'ko' ? `<div class="dish-ko">${d.ko}</div>` : ''}
+            </div>
+            <div class="dish-price">${d.price}</div>
+          </div>
+          <p class="dish-desc">${d.desc[currentLang]}</p>
+          <div class="card-meta">
+            <div class="allergens">${chips}</div>
+            <span class="chip caff">${d.caffeine ? t.caffeineOn : t.caffeineOff}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function selectCat(cat) {
+  currentCat = cat;
+  renderMenu();
+}
+
+function openDish(id) {
+  const d = DISHES.find(x => x.id === id);
+  if (!d) return;
+  const t = UI[currentLang] || UI.en;
+  const sheet = document.getElementById('dishSheet');
+  const chips = d.allergens.map(a => `<span class="chip">${t.allergens[a]}</span>`).join('');
+  sheet.innerHTML = `
+    ${d.photo ? `<img class="sheet-img" src="${d.photo}" alt="${d.name[currentLang]}" decoding="async">` : ''}
+    <div class="sheet-content">
+      <div class="sheet-head">
+        <div>
+          <h2>${d.name[currentLang]}</h2>
+          <div class="dish-ko" style="margin-top:4px;">${d.ko} · <strong style="color:var(--accent)">${d.price}</strong></div>
+          ${renderTempBadges(d, 'sheet-temp')}
+        </div>
+        <button class="close-btn" type="button" onclick="closeDish()">✕</button>
+      </div>
+      <p class="sheet-detail">${d.detail[currentLang]}</p>
+      <div class="meta-line">
+        <span class="meta-label">${t.allergenLabel}</span>
+        <span class="chip caff">${d.caffeine ? t.caffeineOn : t.caffeineOff}</span>
+      </div>
+      <div class="allergens">${chips}</div>
+      <div class="staff-card">
+        <div class="staff-label">${t.staffLabel}</div>
+        <div class="staff-ko">"${d.ko} 주세요"</div>
+        <div class="staff-sub">${t.staffPrompt}: ${d.ko} (${d.price})</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('dishBackdrop').classList.remove('hidden');
+}
+
+function closeDish() {
+  document.getElementById('dishBackdrop').classList.add('hidden');
+}
+
+document.getElementById('dishBackdrop').addEventListener('click', (e) => {
+  if (e.target.id === 'dishBackdrop') closeDish();
+});
+
+document.getElementById('openLangModal').addEventListener('click', () => {
+  document.getElementById('modalLangList').innerHTML = LANGUAGES.map(l => `
+    <button class="lang-row ${l.code === currentLang ? 'active' : ''}" type="button" onclick="selectLanguage('${l.code}')">
+      <span>${l.flag} &nbsp;${l.native}</span>
+      <span style="font-size:12px;opacity:0.75;">${l.sub}</span>
+    </button>
+  `).join('');
+  document.getElementById('langBackdrop').classList.remove('hidden');
+});
+
+document.getElementById('closeLangModal').addEventListener('click', () => {
+  document.getElementById('langBackdrop').classList.add('hidden');
+});
+document.getElementById('langBackdrop').addEventListener('click', (e) => {
+  if (e.target.id === 'langBackdrop') document.getElementById('langBackdrop').classList.add('hidden');
+});
+
+renderLanding();
+if (currentLang && UI[currentLang]) {
+  selectLanguage(currentLang);
+}
+</script>
+</body>
+</html>

@@ -454,6 +454,16 @@
     cursor: pointer;
     flex-shrink: 0;
   }
+  .sheet-detail {
+    margin: 15px 0 16px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    letter-spacing: 0.005em;
+  }
+
   .staff-card {
     margin-top: 16px;
     padding: 14px 16px;
@@ -689,6 +699,15 @@ const DISHES = [
   {
     id: '01', cat: 'main', price: '₩16,000', ko: '육회비빔밥', photo: 'photos/kr-01-yukhoe.webp',
     sig: true, spice: 2, allergens: ['beef', 'egg', 'sesame', 'soy'],
+    detail: {
+      en: "Prime beef top round, trimmed the same day and sliced thin against the grain, is dressed lightly with sesame oil, pear juice and scallion, then laid over warm rice with seasonal namul and a cured egg yolk. The beef stays buttery and sweet with pear, while a gently sweet-spicy gochujang sauce ties the bowl together. Break the yolk, mix it thoroughly, and finish with a drop more sesame oil.",
+      zh: "当日修整的一级牛臀肉逆纹切薄，仅以香油、梨汁与香葱轻拌，铺在温热米饭上，配时令拌菜与蛋黄。牛肉入口柔滑，梨的清甜与香油香气相衬，微甜微辣的辣椒酱把整碗味道收拢。将蛋黄拌开、充分拌匀后再点几滴香油，风味最佳。",
+      ja: "当日仕込みの上質な牛もも肉を繊維に逆らって薄く切り、ごま油・梨汁・青ねぎだけで軽く和えたユッケを、温かいご飯に季節のナムルと卵黄を添えて盛ります。牛肉は口の中でとろけ、梨の甘みとごま油の香りが広がり、甘辛いコチュジャンだれが全体をまとめます。卵黄を崩してよく混ぜ、仕上げにごま油を数滴垂らすのがおすすめです。",
+      fr: "Bœuf de premier choix, paré et tranché finement le jour même, assaisonné délicatement à l'huile de sésame, au jus de poire et à la ciboule, puis dressé sur un riz chaud avec légumes de saison et jaune d'œuf. La viande fond en bouche, la poire apporte sa douceur, et la sauce gochujang légèrement sucrée-épicée lie l'ensemble. Écrasez le jaune, mélangez soigneusement et ajoutez quelques gouttes d'huile de sésame.",
+      es: "Solomillo de ternera de primera, despiece del día y cortado fino a contrafibra, aliñado apenas con aceite de sésamo, jugo de pera y cebolleta, servido sobre arroz caliente con verduras de temporada y yema curada. La carne se deshace en la boca, la pera endulza y la salsa gochujang agridulce y picante une el plato. Rompa la yema, mezcle bien y termine con unas gotas de aceite de sésamo.",
+      de: "Am selben Tag zugeschnittenes Rinderbratenstück der ersten Güte, quer zur Faser dünn geschnitten und nur mit Sesamöl, Birnensaft und Frühlingszwiebel angerichtet, auf warmem Reis mit Saisongemüse und Eigelb. Das Fleisch zergeht, die Birne gibt Süße, und die mild scharfsüße Gochujang-Sauce verbindet alles. Eigelb aufschlagen, gut vermengen und mit einigen Tropfen Sesamöl vollenden.",
+      ko: "당일 손질한 1등급 우둔살을 결 반대로 얇게 저며 참기름·배즙·쪽파로만 가볍게 버무린 육회를, 갓 지은 밥 위에 제철 나물과 노른자와 함께 올립니다. 고소한 참기름 향과 배의 단맛이 살아 있는 육회는 입에서 살살 풀리고, 매콤달콤한 고추장 소스가 전체를 묶어 줍니다. 노른자를 터뜨려 고루 비빈 뒤 참기름을 한 방울 더하면 가장 좋습니다."
+    },
     name: {
       en: 'Yukhoe Bibimbap', zh: '生拌牛肉拌饭', ja: 'ユッケビビンバ',
       fr: 'Bibimbap au Tartare de Bœuf', es: 'Bibimbap de Tartar de Ternera', de: 'Yukhoe Bibimbap (Rindertatar)', ko: '육회비빔밥'
@@ -706,6 +725,15 @@ const DISHES = [
   {
     id: '02', cat: 'main', price: '₩19,000', ko: '불고기 정식', photo: 'photos/kr-04-bulgogi.webp',
     sig: true, spice: 0, allergens: ['beef', 'soy', 'sesame'],
+    detail: {
+      en: "Sirloin is marinated overnight in pear juice, soy and garlic, then seared golden on a heavy iron plate with onion and shiitake rather than over a flame. The soy glaze reduces clean and gently sweet, while the beef keeps its juices in every slice. It arrives as a full table with warm rice, soup and six side dishes.",
+      zh: "牛里脊以梨汁、酱油与蒜腌渍一夜而柔嫩，在厚铁板上与洋葱、香菇一同煎至金黄，不带焦苦。酱油酱汁收得干净，甜味含蓄，肉质多汁。随餐附上热米饭、汤品与六道小菜，构成完整的一桌。",
+      ja: "牛ロースを梨汁・醤油・にんにくに一晩漬け込み、厚手の鉄板で玉ねぎと椎茸とともに香ばしく焼き上げます。醤油だれはきれいに煮詰まり、甘みは控えめ。肉は一切れごとに肉汁を保っています。温かいご飯、スープ、六種のおかずとともに一卓で供します。",
+      fr: "Le faux-filet marine une nuit au jus de poire, à la sauce soja et à l'ail, puis dore sur une plaque de fonte avec oignon et shiitaké, sans flamme directe. La sauce soja réduit sans lourdeur, la douceur reste discrète et chaque tranche garde son jus. Le tout est servi en table complète avec riz chaud, soupe et six accompagnements.",
+      es: "El solomillo se marina toda la noche en jugo de pera, soja y ajo, y se dora en plancha gruesa con cebolla y setas shiitake. La salsa de soja reduce limpia y apenas dulce, y la carne conserva su jugo en cada corte. Se sirve como mesa completa con arroz caliente, sopa y seis guarniciones.",
+      de: "Rinderlende wird über Nacht in Birnensaft, Sojasauce und Knoblauch mariniert und mit Zwiebel und Shiitake auf der gusseisernen Platte goldbraun gebraten. Die Sojaglasur zieht klar an, die Süße bleibt zart, und jede Scheibe bewahrt ihren Fleischsaft. Serviert als voller Tisch mit warmem Reis, Suppe und sechs Beilagen.",
+      ko: "등심을 배즙과 간장, 마늘로 하루 재워 부드럽게 만든 불고기를 두꺼운 철판에 노릇하게 지져내 양파와 표고의 향을 입힙니다. 간장 양념은 깔끔하게 졸아 단맛이 은은하고, 고기는 결마다 육즙이 살아 있습니다. 따뜻한 밥과 국, 여섯 가지 반찬을 곁들여 한 상으로 차려 냅니다."
+    },
     name: {
       en: 'Bulgogi Set Meal', zh: '烤牛肉定食', ja: 'プルコギ定食',
       fr: 'Menu Bulgogi (Bœuf Mariné)', es: 'Menú Bulgogi de Ternera', de: 'Bulgogi-Menü (Mariniertes Rind)', ko: '불고기 정식'
@@ -723,6 +751,15 @@ const DISHES = [
   {
     id: '03', cat: 'main', price: '₩15,000', ko: '매운 제육볶음', photo: 'photos/kr-02-jeyuk.webp',
     sig: false, spice: 3, allergens: ['pork', 'soy', 'sesame'],
+    detail: {
+      en: "Thick-cut pork shoulder is seasoned with gochujang, chilli powder and oligo syrup, then flashed over high heat so the edges char fragrantly while the centre stays moist. Sweetness follows the heat, and the crunch of onion and cabbage softens the burn. Serve it over warm rice, or wrapped in lettuce, where the spice settles.",
+      zh: "厚切猪肩肉以辣椒酱、辣椒粉与低聚糖调味，大火快炒，边缘微焦带香，内部依旧柔嫩多汁。辣味之后甜味接续而来，洋葱与卷菜的爽脆让辣度更为温和。铺在热米饭上拌食，或用生菜包裹，辣味会更加柔和。",
+      ja: "厚切り豚肩ロースをコチュジャン・粉唐辛子・オリゴ糖で下味し、強火で手早く炒めます。縁は香ばしく焦げ、中はしっとり。辛さのあとに甘みが追いかけ、玉ねぎとキャベツの歯ごたえが辛味をやわらげます。温かいご飯にのせて混ぜるか、葉野菜で包めば辛さがまろやかになります。",
+      fr: "L'échine de porc, coupée épaisse, est assaisonnée de gochujang, de piment en poudre et de sirop, puis saisie à feu vif : les bords se caramélisent, le cœur reste moelleux. Le sucré suit le piquant, et le croquant de l'oignon et du chou adoucit la chaleur. À servir sur riz chaud ou en feuille de salade.",
+      es: "La aguja de cerdo en cortes gruesos se adoba con gochujang, guindilla en polvo y sirope, y se saltea a fuego fuerte: los bordes se doran aromáticos y el centro queda jugoso. Tras el picante llega un punto dulce, y el crujiente de cebolla y col suaviza el ardor. Sírvalo sobre arroz caliente o envuelto en hoja de lechuga.",
+      de: "Dick geschnittener Schweinenacken wird mit Gochujang, Chilipulver und Oligosirup gewürzt und bei starker Hitze kurz gebraten – die Ränder rösten aromatisch, das Innere bleibt saftig. Auf die Schärfe folgt Süße, und der Biss von Zwiebel und Kohl mildert sie. Auf warmem Reis oder in Salatblättern gewickelt servieren.",
+      ko: "두툼하게 썬 목살을 고추장·고춧가루·올리고당으로 양념해 센 불에 재빨리 볶아, 겉은 살짝 태우듯 향을 내고 속은 촉촉하게 남깁니다. 매운맛 뒤에 단맛이 따라오고, 양파와 양배추의 아삭함이 매운 기운을 눅여 줍니다. 따뜻한 밥에 얹어 비벼 먹거나 쌈으로 싸 먹으면 매운맛이 한결 부드러워집니다."
+    },
     name: {
       en: 'Spicy Jeyuk Bokkeum', zh: '辣炒猪肉', ja: '辛口ポーク炒め',
       fr: 'Porc Sauté Épicé (Jeyuk)', es: 'Cerdo Salteado Picante (Jeyuk)', de: 'Scharfes Schweinefleisch (Jeyuk)', ko: '매운 제육볶음'
@@ -740,6 +777,15 @@ const DISHES = [
   {
     id: '04', cat: 'share', price: '₩17,000', ko: '해물파전', photo: 'photos/kr-03-pajeon.webp',
     sig: true, spice: 0, allergens: ['sea', 'egg', 'wheat', 'soy'],
+    detail: {
+      en: "A batter heavy with scallions is topped with shrimp, squid and oyster and pan-fried crisp on both sides. The edges shatter like glass while the centre stays moist, and the sweetness of the seafood cuts the oil. Dip lightly in onion soy sauce and share it with makgeolli or warm tea.",
+      zh: "面糊里放入大量香葱，铺上鲜虾、鱿鱼与牡蛎，两面煎至酥脆。边缘脆如薄冰，中心柔润，海鲜的鲜甜恰到好处地平衡了油香。蘸少许洋葱酱油，配米酒或热茶分食最佳。",
+      ja: "青ねぎをたっぷり混ぜた生地に海老・イカ・牡蠣をのせ、両面を香ばしく焼き上げます。縁はぱりっと、中心はしっとり。魚介の甘みが油の旨みを引き締めます。玉ねぎ醤油を軽くつけ、マッコリや温かいお茶とともにどうぞ。",
+      fr: "Une pâte riche en ciboules est garnie de crevettes, de calamar et d'huître, puis saisie jusqu'à ce que les deux faces croustillent. Les bords cassent net, le cœur reste moelleux, et la douceur des fruits de mer équilibre le gras. Trempez légèrement dans la sauce soja à l'oignon, à partager avec un makgeolli.",
+      es: "Una masa con abundante cebolleta se cubre de gambas, calamar y ostra y se dora por ambos lados. Los bordes quedan crujientes y el centro jugoso, y el dulzor del marisco equilibra la grasa. Moje apenas en salsa de soja con cebolla y comparta con makgeolli o té caliente.",
+      de: "Ein Teig mit viel Frühlingszwiebel wird mit Garnelen, Tintenfisch und Austern belegt und beidseitig knusprig gebacken. Die Ränder splittern, die Mitte bleibt saftig, und die Süße der Meeresfrüchte nimmt dem Öl die Schwere. Kurz in Zwiebel-Sojasauce tauchen und mit Makgeolli oder warmem Tee teilen.",
+      ko: "쪽파를 듬뿍 넣은 반죽에 새우·오징어·굴을 올려 앞뒤로 바삭하게 부쳐냅니다. 가장자리는 종이처럼 바삭하고 가운데는 촉촉하며, 해물의 단맛이 기름진 맛을 잡아 줍니다. 양파간장에 살짝 찍어 막걸리나 따뜻한 차와 함께 나누어 드시면 좋습니다."
+    },
     name: {
       en: 'Seafood Pajeon', zh: '海鲜葱饼', ja: '海鮮チヂミ',
       fr: 'Galette Croustillante aux Fruits de Mer', es: 'Tortilla Coreana de Mariscos', de: 'Meeresfrüchte-Pfannkuchen (Pajeon)', ko: '해물파전'
@@ -757,6 +803,15 @@ const DISHES = [
   {
     id: '05', cat: 'main', price: '₩12,000', ko: '김치찌개', photo: 'photos/kr-05-kimchi.webp',
     sig: false, spice: 2, allergens: ['pork', 'soy', 'sea'],
+    detail: {
+      en: "Well-fermented kimchi is first fried in sesame oil to soften its acidity, then simmered with pork belly in anchovy-kelp stock. The broth turns deep red and layered, the aged tang meeting the richness of pork. Tofu goes in last to stay silky; spoon the broth over rice to finish.",
+      zh: "先将陈年泡菜用香油炒过，使酸味变得圆润，再倒入鳀鱼海带高汤与五花肉一同慢炖。汤色红亮醇厚，发酵的酸与猪肉的油脂香相互交融，非常适合拌饭。豆腐最后放入保持柔嫩，以汤汁拌饭更佳。",
+      ja: "熟成キムチをまずごま油で炒めて酸味をまろやかにし、煮干しと昆布の出汁を注ぎ豚バラ肉とじっくり煮込みます。スープは深い赤色になり、熟成の酸味と豚肉のコクが重なります。豆腐は最後に加えてやわらかく仕上げ、スープをご飯にかけてどうぞ。",
+      fr: "Le kimchi bien fermenté est d'abord revenu à l'huile de sésame pour adoucir son acidité, puis mijoté avec la poitrine de porc dans un bouillon d'anchois et de kombu. Le bouillon devient profond et rouge, l'acidité affinée répondant au gras du porc. Le tofu s'ajoute en dernier pour rester soyeux ; versez le bouillon sur le riz.",
+      es: "El kimchi bien fermentado se sofríe primero en aceite de sésamo para redondear su acidez y luego se cuece con panceta en caldo de anchoa y kombu. El caldo queda rojo y profundo, con la acidez curada frente a la grasa del cerdo. El tofu se añade al final para que quede sedoso; vierta el caldo sobre el arroz.",
+      de: "Gut gereifter Kimchi wird zuerst in Sesamöl geröstet, damit die Säure milder wird, dann mit Schweinebauch in Dashi aus Sardellen und Kombu geschmort. Die Brühe wird tiefrot und vielschichtig: gereifte Säure trifft den Schmelz des Schweins. Tofu kommt zuletzt hinein und bleibt zart; die Brühe über den Reis geben.",
+      ko: "묵은지를 먼저 참기름에 볶아 신맛을 부드럽게 만든 뒤, 멸치와 다시마 육수를 부어 삼겹살과 함께 푹 끓입니다. 국물은 붉고 깊으며, 익은 김치의 산미와 돼지기름의 고소함이 어우러져 밥을 부르는 맛입니다. 두부는 마지막에 넣어 부드럽게 익히고, 국물에 밥을 말아 먹으면 더 좋습니다."
+    },
     name: {
       en: 'Kimchi Stew', zh: '泡菜五花肉汤', ja: 'キムチチゲ',
       fr: 'Ragoût de Kimchi', es: 'Estofado de Kimchi', de: 'Kimchi-Eintopf (Kimchi Jjigae)', ko: '김치찌개'
@@ -774,6 +829,15 @@ const DISHES = [
   {
     id: '06', cat: 'share', price: '₩14,000', ko: '트러플 감자전', photo: 'photos/kr-07-truffle.webp',
     sig: false, spice: 0, allergens: ['veg', 'egg', 'dairy'],
+    detail: {
+      en: "Potatoes are grated, lightly drained of starch and spread thin, so the pancake turns paper-crisp outside and chewy within. Off the heat, truffle oil and flaky Maldon salt go over the top, letting the earthy perfume rise above the nutty potato. Eat it hot, dipped in the dairy sauce, where the aroma deepens.",
+      zh: "土豆擦成细丝，略去淀粉后摊薄煎制，外层薄脆如纸，内里软糯弹牙。离火后淋上松露油、撒上马尔顿海盐，松露的泥土香气在土豆的淳朴甜香之上缓缓散开。趁热咬下，蘸少许奶香酱汁，风味更显深邃。",
+      ja: "じゃがいもをすりおろし、でんぷんを軽く切って薄く広げ、外は紙のようにパリッと、中はもちっと焼き上げます。火を止めてトリュフオイルを回しかけ、マルドン塩をふれば、じゃがいもの香ばしさの上にトリュフの土の香りがふわりと広がります。熱いうちに乳製品のソースにつけてどうぞ。",
+      fr: "Les pommes de terre sont râpées, légèrement égouttées de leur fécule et étalées finement : l'extérieur devient croustillant comme du papier, l'intérieur moelleux. Hors du feu, huile de truffe et fleur de sel de Maldon font monter le parfum de sous-bois au-dessus de la douceur de la pomme de terre. À déguster brûlant, trempé dans la sauce lactée.",
+      es: "La patata se ralla, se escurre parte del almidón y se extiende fina: el exterior queda crujiente como papel y el interior tierno y elástico. Fuera del fuego, aceite de trufa y sal en escamas Maldon elevan el aroma terroso sobre el dulzor de la patata. Cómala caliente, mojada en la salsa láctea, donde el aroma se hace más hondo.",
+      de: "Kartoffeln werden gerieben, leicht von Stärke befreit und dünn ausgestrichen – außen papierdünn knusprig, innen zäh-elastisch. Vom Feuer genommen, kommen Trüffelöl und Maldon-Salzflocken darüber, sodass der erdige Duft über der nussigen Kartoffel aufsteigt. Heiß essen und in die Milchsauce tauchen – dort wird das Aroma tiefer.",
+      ko: "감자를 강판에 갈아 전분을 살짝 빼낸 뒤 얇게 펴서 겉은 종이처럼 바삭하게, 속은 쫀득하게 부칩니다. 불을 끄고 트러플 오일을 두르고 말돈 소금을 뿌려 향을 올리는데, 감자의 구수함 위로 트러플의 흙내음이 은은하게 번집니다. 뜨거울 때 한입 베어 물고, 곁들인 유제품 소스에 찍어 드시면 향이 더 깊어집니다."
+    },
     name: {
       en: 'Truffle Potato Jeon', zh: '松露土豆煎饼', ja: 'トリュフじゃがいもチヂミ',
       fr: 'Galette de Pomme de Terre à la Truffe', es: 'Tortilla de Patata y Trufa', de: 'Trüffel-Kartoffelpuffer (Jeon)', ko: '트러플 감자전'
@@ -791,6 +855,15 @@ const DISHES = [
   {
     id: '07', cat: 'main', price: '₩26,000', ko: '간장게장 정식', photo: 'photos/kr-08-crab.webp',
     sig: true, spice: 0, allergens: ['sea', 'soy', 'sesame'],
+    detail: {
+      en: "Korean female blue crab is cured for more than a day in a house soy sauce, so the meat stays cold and silky while the sauce takes on the crab's sweetness and loses its edge. Spoon the meat and a little soy over hot rice and wrap it in toasted seaweed for a burst of umami. Finish by mixing rice into the shell.",
+      zh: "选用韩国产雌梭子蟹，在秘制酱油中熟成一日以上。蟹肉冰凉柔滑，酱油吸收了蟹的鲜甜，咸味变得圆润。将蟹肉与一匙酱油放在热米饭上，用烤海苔包起，鲜味瞬间迸发。最后把米饭拌入蟹壳，一勺不剩地享用吧。",
+      ja: "国産の雌ワタリガニを一日以上特製醤油に漬け込みます。身は冷たくしっとり、醤油はカニの甘みをまとって角が取れます。炊きたてのご飯に身と醤油を少々のせ、焼き海苔で包めば旨みが弾けます。最後は甲羅にご飯を混ぜて、ひと匙までどうぞ。",
+      fr: "Le crabe bleu femelle coréen est mariné plus d'un jour dans une sauce soja maison : la chair reste froide et soyeuse, la sauce prend le sucre du crabe et s'arrondit. Une cuillère de chair et de sauce sur du riz chaud, roulée dans une algue grillée, libère tout l'umami. Terminez en mélangeant le riz dans la carapace.",
+      es: "El cangrejo azul hembra coreano se cura más de un día en salsa de soja de la casa: la carne queda fría y sedosa, y la soja toma el dulzor del marisco y pierde su filo. Una cucharada de carne y salsa sobre arroz caliente, envuelta en alga tostada, despierta todo el umami. Termine mezclando el arroz dentro del caparazón.",
+      de: "Koreanische weibliche Blaukrabbe reift über einen Tag in hausgemachter Sojasauce: Das Fleisch bleibt kalt und seidig, die Sauce nimmt die Süße der Krabbe an und verliert die Schärfe. Ein Löffel Fleisch und Sauce auf heißen Reis, in geröstetem Seetang gewickelt, entfaltet vollen Umami. Zum Schluss den Reis in der Schale mischen.",
+      ko: "국내산 암꽃게를 하루 이상 비법 간장에 숙성해, 살은 차갑고 촉촉하게, 간장은 게의 단맛을 머금어 짠맛이 둥글게 됩니다. 갓 지은 밥에 게장 살과 간장 한 숟갈을 올리고 구운 김에 싸 먹으면 감칠맛이 폭발합니다. 게딱지에 밥을 비벼 마지막 한 숟갈까지 즐겨 보세요."
+    },
     name: {
       en: 'Soy-marinated Crab Set', zh: '酱油蟹定食', ja: 'カンジャンケジャン定食',
       fr: 'Crabe Mariné à la Sauce Soja', es: 'Cangrejo Marinado en Soja', de: 'Soja-marinierte Krabbe (Menü)', ko: '간장게장 정식'
@@ -808,6 +881,15 @@ const DISHES = [
   {
     id: '08', cat: 'dessert', price: '₩6,000', ko: '인절미 아이스크림', photo: 'photos/kr-06-injeolmi.webp',
     sig: false, spice: 0, allergens: ['dairy', 'soy', 'veg'],
+    detail: {
+      en: "Milk and cream are reduced rich, then topped with chewy injeolmi rice cake and freshly roasted soybean powder. The nutty, toasty powder and the bounce of the rice cake play against the cold cream, and the sweetness stays restrained to the last spoon. Enjoy it on its own, or beside a strong coffee.",
+      zh: "将牛奶与鲜奶油浓缩成浓郁冰淇淋，铺上软糯的年糕与现炒的黄豆粉。黄豆粉的烘焙香气与年糕的弹牙口感，与冰凉的冰淇淋形成迷人的对比；甜度克制，直到最后一口都不腻。可单独享用，也适合配一杯浓咖啡。",
+      ja: "牛乳と生クリームを濃厚に煮詰めたアイスクリームに、もちもちのインジョルミ餅と炒りたてのきな粉をたっぷりのせます。香ばしいきな粉ともち餅の弾力が冷たいアイスと対比し、甘さは控えめで最後まで軽やか。単品でも、濃いコーヒーと合わせても。",
+      fr: "Lait et crème réduits en glace onctueuse, garnis de gâteau de riz injeolmi moelleux et de poudre de soja fraîchement torréfiée. Le parfum grillé et le ressort du riz tranchent avec le froid, et le sucre reste discret jusqu'à la dernière cuillère. Seul, ou avec un café serré.",
+      es: "Leche y nata reducidas en un helado cremoso, coronado con pastel de arroz injeolmi tierno y soja tostada al momento. El aroma tostado y la elasticidad del arroz contrastan con el frío, y el dulzor se mantiene discreto hasta la última cuchara. Solo o con un café intenso.",
+      de: "Milch und Sahne werden cremig eingekocht und mit zähem Injeolmi-Reiskuchen und frisch geröstetem Sojamehl belegt. Röstduft und der Biss des Reiskuchens stehen im Kontrast zur kalten Creme, die Süße bleibt bis zum letzten Löffel zurückhaltend. Pur oder zu kräftigem Kaffee.",
+      ko: "우유와 생크림을 진하게 졸여 만든 아이스크림에 쫀득한 인절미 떡과 직접 볶은 콩고물을 듬뿍 올립니다. 콩고물의 고소함과 떡의 쫀득함이 차가운 아이스크림과 대비를 이루고, 달지 않게 잡아 마지막 한 입까지 깔끔합니다. 디저트로 단독으로, 또는 진한 커피와 함께 즐겨 보세요."
+    },
     name: {
       en: 'Injeolmi Ice Cream', zh: '黄豆粉年糕冰淇淋', ja: 'きなこ餅アイスクリーム',
       fr: 'Glace Injeolmi (Poudre de Soja & Mochi)', es: 'Helado Injeolmi (Mochi y Soja)', de: 'Injeolmi-Eis (Mochi & Sojamehl)', ko: '인절미 아이스크림'
@@ -937,7 +1019,7 @@ function openDish(id) {
         </div>
         <button class="close-btn" type="button" onclick="closeDish()">✕</button>
       </div>
-      <p class="dish-desc" style="margin:12px 0 14px;font-size:14.5px;">${d.desc[currentLang]}</p>
+      <p class="sheet-detail">${d.detail[currentLang]}</p>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
         <span style="font-size:12px;font-weight:700;color:var(--text-muted);">${t.allergenLabel}</span>
         <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);">${renderSpice(d.spice)} ${t.spiceNames[d.spice]}</span>
