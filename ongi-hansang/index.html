@@ -687,7 +687,7 @@ const UI = {
 
 const DISHES = [
   {
-    id: '01', cat: 'main', price: '₩16,000', ko: '육회비빔밥', photo: 'photos/kr-01-yukhoe.png',
+    id: '01', cat: 'main', price: '₩16,000', ko: '육회비빔밥', photo: 'photos/kr-01-yukhoe.webp',
     sig: true, spice: 2, allergens: ['beef', 'egg', 'sesame', 'soy'],
     name: {
       en: 'Yukhoe Bibimbap', zh: '生拌牛肉拌饭', ja: 'ユッケビビンバ',
@@ -704,7 +704,7 @@ const DISHES = [
     }
   },
   {
-    id: '02', cat: 'main', price: '₩19,000', ko: '불고기 정식', photo: 'photos/kr-04-bulgogi.png',
+    id: '02', cat: 'main', price: '₩19,000', ko: '불고기 정식', photo: 'photos/kr-04-bulgogi.webp',
     sig: true, spice: 0, allergens: ['beef', 'soy', 'sesame'],
     name: {
       en: 'Bulgogi Set Meal', zh: '烤牛肉定食', ja: 'プルコギ定食',
@@ -721,7 +721,7 @@ const DISHES = [
     }
   },
   {
-    id: '03', cat: 'main', price: '₩15,000', ko: '매운 제육볶음', photo: 'photos/kr-02-jeyuk.png',
+    id: '03', cat: 'main', price: '₩15,000', ko: '매운 제육볶음', photo: 'photos/kr-02-jeyuk.webp',
     sig: false, spice: 3, allergens: ['pork', 'soy', 'sesame'],
     name: {
       en: 'Spicy Jeyuk Bokkeum', zh: '辣炒猪肉', ja: '辛口ポーク炒め',
@@ -738,7 +738,7 @@ const DISHES = [
     }
   },
   {
-    id: '04', cat: 'share', price: '₩17,000', ko: '해물파전', photo: 'photos/kr-03-pajeon.png',
+    id: '04', cat: 'share', price: '₩17,000', ko: '해물파전', photo: 'photos/kr-03-pajeon.webp',
     sig: true, spice: 0, allergens: ['sea', 'egg', 'wheat', 'soy'],
     name: {
       en: 'Seafood Pajeon', zh: '海鲜葱饼', ja: '海鮮チヂミ',
@@ -755,7 +755,7 @@ const DISHES = [
     }
   },
   {
-    id: '05', cat: 'main', price: '₩12,000', ko: '김치찌개', photo: 'photos/kr-05-kimchi.png',
+    id: '05', cat: 'main', price: '₩12,000', ko: '김치찌개', photo: 'photos/kr-05-kimchi.webp',
     sig: false, spice: 2, allergens: ['pork', 'soy', 'sea'],
     name: {
       en: 'Kimchi Stew', zh: '泡菜五花肉汤', ja: 'キムチチゲ',
@@ -772,7 +772,7 @@ const DISHES = [
     }
   },
   {
-    id: '06', cat: 'share', price: '₩14,000', ko: '트러플 감자전', photo: null,
+    id: '06', cat: 'share', price: '₩14,000', ko: '트러플 감자전', photo: 'photos/kr-07-truffle.webp',
     sig: false, spice: 0, allergens: ['veg', 'egg', 'dairy'],
     name: {
       en: 'Truffle Potato Jeon', zh: '松露土豆煎饼', ja: 'トリュフじゃがいもチヂミ',
@@ -789,7 +789,7 @@ const DISHES = [
     }
   },
   {
-    id: '07', cat: 'main', price: '₩26,000', ko: '간장게장 정식', photo: null,
+    id: '07', cat: 'main', price: '₩26,000', ko: '간장게장 정식', photo: 'photos/kr-08-crab.webp',
     sig: true, spice: 0, allergens: ['sea', 'soy', 'sesame'],
     name: {
       en: 'Soy-marinated Crab Set', zh: '酱油蟹定食', ja: 'カンジャンケジャン定食',
@@ -806,7 +806,7 @@ const DISHES = [
     }
   },
   {
-    id: '08', cat: 'dessert', price: '₩6,000', ko: '인절미 아이스크림', photo: 'photos/kr-06-injeolmi.png',
+    id: '08', cat: 'dessert', price: '₩6,000', ko: '인절미 아이스크림', photo: 'photos/kr-06-injeolmi.webp',
     sig: false, spice: 0, allergens: ['dairy', 'soy', 'veg'],
     name: {
       en: 'Injeolmi Ice Cream', zh: '黄豆粉年糕冰淇淋', ja: 'きなこ餅アイスクリーム',
@@ -888,7 +888,7 @@ function renderMenu() {
   const items = currentCat === 'all' ? DISHES : DISHES.filter(d => d.cat === currentCat);
   document.getElementById('menuGrid').innerHTML = items.map(d => {
     const media = d.photo
-      ? `<img src="${d.photo}" alt="${d.name[currentLang]}" loading="lazy">`
+      ? `<img src="${d.photo}" alt="${d.name[currentLang]}" loading="lazy" decoding="async">`
       : `<div class="card-no-photo"><span class="num">${d.id}</span><span>${d.ko}</span></div>`;
     const chips = d.allergens.map(a => `<span class="chip">${t.allergens[a]}</span>`).join('');
     return `
@@ -928,7 +928,7 @@ function openDish(id) {
   const sheet = document.getElementById('dishSheet');
   const chips = d.allergens.map(a => `<span class="chip">${t.allergens[a]}</span>`).join('');
   sheet.innerHTML = `
-    ${d.photo ? `<img class="sheet-img" src="${d.photo}" alt="${d.name[currentLang]}">` : ''}
+    ${d.photo ? `<img class="sheet-img" src="${d.photo}" alt="${d.name[currentLang]}" decoding="async">` : ''}
     <div class="sheet-content">
       <div class="sheet-head">
         <div>
