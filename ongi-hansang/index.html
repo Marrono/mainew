@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>온기한상 다국어 QR 메뉴판</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F3EDE3;
+    --text: #1E1A16;
+    --text-muted: #6C635A;
+    --border: rgba(30, 26, 22, 0.10);
+    --accent: #B84225;
+    --accent-soft: rgba(184, 66, 37, 0.10);
+    --gold: #9A7234;
+    --chili-on: #D9381E;
+    --chili-off: rgba(30, 26, 22, 0.16);
+    --shadow: 0 8px 24px rgba(30, 26, 22, 0.06);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151311;
+      --surface: #1F1C18;
+      --surface-2: #28231E;
+      --text: #F5EFE6;
+      --text-muted: #A99E92;
+      --border: rgba(245, 239, 230, 0.12);
+      --accent: #E06343;
+      --accent-soft: rgba(224, 99, 67, 0.16);
+      --gold: #D4AA63;
+      --chili-on: #FF5538;
+      --chili-off: rgba(245, 239, 230, 0.18);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 18px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- LANDING SCREEN ---------- */
+  .landing {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 18px calc(36px + env(safe-area-inset-bottom));
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .crest {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .crest-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .crest h1 {
+    margin: 0;
+    font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    font-size: clamp(28px, 6vw, 38px);
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .crest .ko-sub {
+    margin-top: 6px;
+    font-family: 'Hahmlet', serif;
+    font-size: 16px;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+  }
+  .crest .prompt {
+    margin: 18px auto 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 520px) {
+    .lang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  }
+  .lang-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: var(--shadow);
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  }
+  .lang-btn:active { transform: scale(0.98); }
+  .lang-btn:hover { border-color: var(--accent); }
+  .lang-flag {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .lang-names { min-width: 0; }
+  .lang-native {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .lang-sub {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .lang-btn.full-row {
+    grid-column: 1 / -1;
+    justify-content: center;
+    background: var(--surface-2);
+  }
+
+  .landing-foot {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ---------- MENU SCREEN ---------- */
+  .hidden { display: none !important; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-mini {
+    min-width: 0;
+  }
+  .brand-mini .title {
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-mini .sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .lang-pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .hero-note {
+    margin: 18px 0 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-note p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .spice-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 14px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .card:active { transform: scale(0.99); }
+  .card:hover { border-color: var(--accent); }
+
+  .card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-no-photo {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+  }
+  .card-no-photo .num {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .badge-sig {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(20, 17, 14, 0.78);
+    color: #F7E8D0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(6px);
+  }
+
+  .card-body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .dish-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .dish-ko {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .dish-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .dish-desc {
+    margin: 9px 0 12px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .allergens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .spice-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .chili { width: 15px; height: 15px; display: inline-block; }
+
+  /* ---------- MODAL / SHEET ---------- */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 12, 10, 0.58);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  @media (min-width: 640px) {
+    .sheet-backdrop { align-items: center; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 500px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-2);
+  }
+  .sheet-content { padding: 18px 20px 22px; }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .sheet-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .close-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .staff-card {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .staff-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .staff-ko {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .staff-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .lang-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+  .lang-sheet h3 { margin: 0 0 14px; font-size: 17px; }
+  .lang-list { display: grid; gap: 8px; }
+  .lang-row {
+    appearance: none;
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-row.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: LANGUAGE SELECTOR -->
+<section id="landingScreen" class="landing">
+  <div class="crest">
+    <div class="crest-badge">SEOUL MODERN KOREAN DINING</div>
+    <h1>ONGI HANSANG</h1>
+    <div class="ko-sub">온 기 한 상</div>
+    <p class="prompt">Please select your preferred language<br>원하시는 언어를 선택해 주세요</p>
+  </div>
+
+  <div class="lang-grid" id="landingLangGrid"></div>
+
+  <div class="landing-foot">
+    QR Digital Menu · Allergen &amp; Spice Guide Included
+  </div>
+</section>
+
+<!-- SCREEN 2: LOCALIZED DIGITAL MENU -->
+<section id="menuScreen" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <div class="title" id="topTitle">ONGI HANSANG</div>
+        <div class="sub" id="topSub">온기한상 · Seoul Modern Korean Dining</div>
+      </div>
+      <button class="lang-pill" id="openLangModal" type="button">
+        <span id="currentLangFlag">🇺🇸</span>
+        <span id="currentLangName">English</span>
+        <span>▾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-note">
+      <p id="heroHint">Tap any dish to view ingredients and show your order to our staff.</p>
+      <div class="spice-legend" id="spiceLegend"></div>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+</section>
+
+<!-- DISH DETAIL SHEET -->
+<div id="dishBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="sheet" id="dishSheet"></div>
+</div>
+
+<!-- LANGUAGE SWITCHER SHEET -->
+<div id="langBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="lang-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;">Select Language / 언어 선택</h3>
+      <button class="close-btn" id="closeLangModal" type="button">✕</button>
+    </div>
+    <div class="lang-list" id="modalLangList"></div>
+  </div>
+</div>
+
+<script>
+const LANGUAGES = [
+  { code: 'en', flag: '🇺🇸', native: 'English', sub: 'English' },
+  { code: 'zh', flag: '🇨🇳', native: '中文 (简体)', sub: 'Chinese' },
+  { code: 'ja', flag: '🇯🇵', native: '日本語', sub: 'Japanese' },
+  { code: 'fr', flag: '🇫🇷', native: 'Français', sub: 'French' },
+  { code: 'es', flag: '🇪🇸', native: 'Español', sub: 'Spanish' },
+  { code: 'de', flag: '🇩🇪', native: 'Deutsch', sub: 'German' },
+  { code: 'ko', flag: '🇰🇷', native: '한국어', sub: 'Korean', full: true }
+];
+
+const UI = {
+  en: {
+    sub: '온기한상 · Seoul Modern Korean Dining',
+    hint: 'Tap any dish to view allergens or show your selection to our staff.',
+    cats: { all: 'All Menu', main: 'Mains & Bowls', share: 'Grill & Shareables', dessert: 'Dessert' },
+    spiceNames: ['Not Spicy', 'Mild', 'Medium Spicy', 'Very Spicy'],
+    sig: 'SIGNATURE',
+    allergenLabel: 'Contains / Dietary',
+    staffLabel: 'Show to Staff to Order',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Beef', pork: 'Pork', sea: 'Seafood', egg: 'Egg',
+      soy: 'Soy', sesame: 'Sesame', wheat: 'Wheat/Gluten', dairy: 'Dairy', veg: 'Vegetarian'
+    }
+  },
+  zh: {
+    sub: '온기한상 · 首尔现代韩式料理',
+    hint: '点击任意菜品可查看过敏原信息，并向店员展示点单卡。',
+    cats: { all: '全部菜品', main: '招牌主食', share: '煎饼与分享菜', dessert: '甜点' },
+    spiceNames: ['不辣', '微辣', '中辣', '特辣'],
+    sig: '招牌推荐',
+    allergenLabel: '主要食材 / 过敏原',
+    staffLabel: '向店员出示即可点餐',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: '牛肉', pork: '猪肉', sea: '海鲜', egg: '鸡蛋',
+      soy: '大豆', sesame: '芝麻', wheat: '小麦/麸质', dairy: '乳制品', veg: '素食友好'
+    }
+  },
+  ja: {
+    sub: '온기한상 · ソウルモダン韓国料理',
+    hint: '料理をタップするとアレルゲン表示とスタッフ提示用カードが開きます。',
+    cats: { all: 'すべて', main: 'メイン・定食', share: 'チヂミ・シェア', dessert: 'デザート' },
+    spiceNames: ['辛くない', 'ピリ辛', '中辛', '激辛'],
+    sig: '看板メニュー',
+    allergenLabel: '原材料・アレルゲン',
+    staffLabel: 'スタッフに見せて注文',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: '牛肉', pork: '豚肉', sea: '魚介類', egg: '卵',
+      soy: '大豆', sesame: 'ごま', wheat: '小麦', dairy: '乳製品', veg: 'ベジタリアン'
+    }
+  },
+  fr: {
+    sub: '온기한상 · Cuisine Coréenne Moderne à Séoul',
+    hint: 'Touchez un plat pour voir les allergènes et montrer votre choix au serveur.',
+    cats: { all: 'Toute la carte', main: 'Plats & Bols', share: 'À partager', dessert: 'Dessert' },
+    spiceNames: ['Non épicé', 'Doux', 'Moyennement épicé', 'Très épicé'],
+    sig: 'SIGNATURE',
+    allergenLabel: 'Allergènes & Ingrédients',
+    staffLabel: 'Montrer au serveur',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Bœuf', pork: 'Porc', sea: 'Fruits de mer', egg: 'Œuf',
+      soy: 'Soja', sesame: 'Sésame', wheat: 'Blé/Gluten', dairy: 'Lait', veg: 'Végétarien'
+    }
+  },
+  es: {
+    sub: '온기한상 · Cocina Coreana Moderna en Seúl',
+    hint: 'Toca un plato para ver alérgenos y mostrar tu pedido al personal.',
+    cats: { all: 'Todo el menú', main: 'Platos principales', share: 'Para compartir', dessert: 'Postre' },
+    spiceNames: ['Sin picante', 'Suave', 'Picante medio', 'Muy picante'],
+    sig: 'ESPECIALIDAD',
+    allergenLabel: 'Alérgenos e Ingredientes',
+    staffLabel: 'Mostrar al camarero',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Ternera', pork: 'Cerdo', sea: 'Mariscos', egg: 'Huevo',
+      soy: 'Soja', sesame: 'Sésamo', wheat: 'Trigo/Gluten', dairy: 'Lácteos', veg: 'Vegetariano'
+    }
+  },
+  de: {
+    sub: '온기한상 · Moderne Koreanische Küche',
+    hint: 'Tippen Sie auf ein Gericht, um Allergene zu sehen und dem Personal zu zeigen.',
+    cats: { all: 'Alle Gerichte', main: 'Hauptgerichte', share: 'Zum Teilen', dessert: 'Dessert' },
+    spiceNames: ['Nicht scharf', 'Mild', 'Mittelscharf', 'Sehr scharf'],
+    sig: 'EMPFEHLUNG',
+    allergenLabel: 'Allergene & Zutaten',
+    staffLabel: 'Dem Personal zeigen',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: 'Rind', pork: 'Schwein', sea: 'Meeresfrüchte', egg: 'Ei',
+      soy: 'Soja', sesame: 'Sesam', wheat: 'Weizen/Gluten', dairy: 'Milch', veg: 'Vegetarisch'
+    }
+  },
+  ko: {
+    sub: '온기한상 · 서울 모던 한식 다이닝',
+    hint: '메뉴를 누르면 상세 재료·알레르기 정보와 주문 확인 카드를 볼 수 있습니다.',
+    cats: { all: '전체 메뉴', main: '식사 · 정식', share: '전 · 일품요리', dessert: '디저트' },
+    spiceNames: ['안 매움', '약간 매움', '보통 매움', '아주 매움'],
+    sig: '대표 메뉴',
+    allergenLabel: '포함 재료 · 알레르기',
+    staffLabel: '직원에게 보여주기',
+    staffPrompt: '이 메뉴를 주문하고 싶어요',
+    allergens: {
+      beef: '소고기', pork: '돼지고기', sea: '해산물', egg: '계란',
+      soy: '대두', sesame: '참깨', wheat: '밀', dairy: '유제품', veg: '채식 가능'
+    }
+  }
+};
+
+const DISHES = [
+  {
+    id: '01', cat: 'main', price: '₩16,000', ko: '육회비빔밥', photo: 'photos/kr-01-yukhoe.png',
+    sig: true, spice: 2, allergens: ['beef', 'egg', 'sesame', 'soy'],
+    name: {
+      en: 'Yukhoe Bibimbap', zh: '生拌牛肉拌饭', ja: 'ユッケビビンバ',
+      fr: 'Bibimbap au Tartare de Bœuf', es: 'Bibimbap de Tartar de Ternera', de: 'Yukhoe Bibimbap (Rindertatar)', ko: '육회비빔밥'
+    },
+    desc: {
+      en: 'Chilled seasonal vegetables, seasoned raw beef and sweet-spicy gochujang sauce over warm rice.',
+      zh: '温热米饭上铺满时令鲜蔬与秘制韩式生拌牛肉，搭配微甜香辣的辣椒酱。',
+      ja: '温かいご飯に旬の野菜と特製ユッケ、甘辛いコチュジャンを合わせた人気の一品。',
+      fr: 'Riz chaud garni de légumes de saison, tartare de bœuf assaisonné et sauce gochujang douce-épicée.',
+      es: 'Arroz tibio con verduras de temporada, tartar de ternera marinado y salsa gochujang.',
+      de: 'Warmer Reis mit saisonalem Gemüse, gewürztem Rindertatar und süß-scharfer Gochujang-Sauce.',
+      ko: '신선한 제철 채소와 숙성 육회, 매콤달콤한 특제 고추장 소스를 곁들인 대표 비빔밥.'
+    }
+  },
+  {
+    id: '02', cat: 'main', price: '₩19,000', ko: '불고기 정식', photo: 'photos/kr-04-bulgogi.png',
+    sig: true, spice: 0, allergens: ['beef', 'soy', 'sesame'],
+    name: {
+      en: 'Bulgogi Set Meal', zh: '烤牛肉定食', ja: 'プルコギ定食',
+      fr: 'Menu Bulgogi (Bœuf Mariné)', es: 'Menú Bulgogi de Ternera', de: 'Bulgogi-Menü (Mariniertes Rind)', ko: '불고기 정식'
+    },
+    desc: {
+      en: 'Soy-marinated beef sirloin grilled with onion and mushroom; served with rice, soup and six side dishes.',
+      zh: '秘制酱油腌制牛里脊搭配洋葱香菇炭烤，附赠米饭、热汤及六道精致小菜。',
+      ja: '特製醤油ダレに漬けた牛ロースを玉ねぎ・きのこと焼き上げた定食。ご飯・スープ・6種のおかず付き。',
+      fr: 'Faux-filet de bœuf mariné au soja grillé aux oignons et champignons, servi avec riz, soupe et 6 accompagnements.',
+      es: 'Solomillo de ternera marinado en soja a la parrilla con cebolla y setas, servido con arroz, sopa y 6 guarniciones.',
+      de: 'In Sojasauce mariniertes Rinderfilet mit Zwiebeln und Pilzen, serviert mit Reis, Suppe und 6 Beilagen.',
+      ko: '특제 간장 양념에 재운 등심 불고기와 따뜻한 밥, 국, 6가지 정갈한 반찬이 함께 나오는 한상.'
+    }
+  },
+  {
+    id: '03', cat: 'main', price: '₩15,000', ko: '매운 제육볶음', photo: 'photos/kr-02-jeyuk.png',
+    sig: false, spice: 3, allergens: ['pork', 'soy', 'sesame'],
+    name: {
+      en: 'Spicy Jeyuk Bokkeum', zh: '辣炒猪肉', ja: '辛口ポーク炒め',
+      fr: 'Porc Sauté Épicé (Jeyuk)', es: 'Cerdo Salteado Picante (Jeyuk)', de: 'Scharfes Schweinefleisch (Jeyuk)', ko: '매운 제육볶음'
+    },
+    desc: {
+      en: 'Thick-cut pork shoulder stir-fried with gochujang, onion and cabbage. Best with a bowl of rice.',
+      zh: '厚切猪肩肉配韩式辣酱、洋葱和包菜大火快炒，香气浓郁非常下饭。',
+      ja: '厚切り豚肩ロースをコチュジャンと野菜で香ばしく炒めた、ご飯が進む旨辛メニュー。',
+      fr: 'Échine de porc tranchée épaisse sautée au gochujang, oignon et chou. Idéal avec du riz.',
+      es: 'Aguja de cerdo salteada al wok con gochujang, cebolla y repollo. Perfecto con arroz.',
+      de: 'Kräftig angebratener Schweinenacken mit Gochujang, Zwiebeln und Kohl – perfekt zu Reis.',
+      ko: '두툼한 돼지 목살을 매콤한 고추장 양념과 채소와 함께 불향 가득 볶아낸 밥도둑 메뉴.'
+    }
+  },
+  {
+    id: '04', cat: 'share', price: '₩17,000', ko: '해물파전', photo: 'photos/kr-03-pajeon.png',
+    sig: true, spice: 0, allergens: ['sea', 'egg', 'wheat', 'soy'],
+    name: {
+      en: 'Seafood Pajeon', zh: '海鲜葱饼', ja: '海鮮チヂミ',
+      fr: 'Galette Croustillante aux Fruits de Mer', es: 'Tortilla Coreana de Mariscos', de: 'Meeresfrüchte-Pfannkuchen (Pajeon)', ko: '해물파전'
+    },
+    desc: {
+      en: 'Crisp scallion pancake with shrimp, squid and oyster, served with a soy-vinegar dip.',
+      zh: '外酥里嫩的香葱煎饼，加入鲜虾、鱿鱼与牡蛎，配特调酱油醋汁。',
+      ja: '海老・イカ・牡蠣がたっぷり入ったサクサクの海鮮ネギチヂミ。特製ポン酢ダレ付き。',
+      fr: 'Crêpe coréenne croustillante aux ciboules, crevettes, calamars et huîtres, sauce soja vinaigrée.',
+      es: 'Tortilla crujiente de cebollino con gambas, calamar y ostras, con salsa de soja y vinagre.',
+      de: 'Knuspriger Frühlingszwiebel-Pfannkuchen mit Garnelen, Tintenfisch und Austern, dazu Soja-Dip.',
+      ko: '새우·오징어·굴과 쪽파를 듬뿍 넣어 바삭하게 부쳐낸 해물파전과 양파간장.'
+    }
+  },
+  {
+    id: '05', cat: 'main', price: '₩12,000', ko: '김치찌개', photo: 'photos/kr-05-kimchi.png',
+    sig: false, spice: 2, allergens: ['pork', 'soy', 'sea'],
+    name: {
+      en: 'Kimchi Stew', zh: '泡菜五花肉汤', ja: 'キムチチゲ',
+      fr: 'Ragoût de Kimchi', es: 'Estofado de Kimchi', de: 'Kimchi-Eintopf (Kimchi Jjigae)', ko: '김치찌개'
+    },
+    desc: {
+      en: 'Well-fermented napa kimchi simmered with pork belly and tofu in a rich anchovy broth.',
+      zh: '陈年发酵白菜泡菜配五花肉与嫩豆腐，以鲜美鳀鱼高汤慢炖而成。',
+      ja: '熟成キムチと豚バラ肉、豆腐を濃厚な煮干し出汁でじっくり煮込んだ定番チゲ。',
+      fr: 'Kimchi affiné mijoté avec poitrine de porc et tofu dans un bouillon riche d’anchois.',
+      es: 'Kimchi fermentado cocido a fuego lento con panceta de cerdo y tofu en caldo rico.',
+      de: 'Gut gereifter Kimchi mit Schweinebauch und Tofu in kräftiger Brühe geschmort.',
+      ko: '잘 익은 묵은지와 두툼한 삼겹살, 두부를 진한 멸치 육수에 푹 끓여낸 깊은 맛의 찌개.'
+    }
+  },
+  {
+    id: '06', cat: 'share', price: '₩14,000', ko: '트러플 감자전', photo: null,
+    sig: false, spice: 0, allergens: ['veg', 'egg', 'dairy'],
+    name: {
+      en: 'Truffle Potato Jeon', zh: '松露土豆煎饼', ja: 'トリュフじゃがいもチヂミ',
+      fr: 'Galette de Pomme de Terre à la Truffe', es: 'Tortilla de Patata y Trufa', de: 'Trüffel-Kartoffelpuffer (Jeon)', ko: '트러플 감자전'
+    },
+    desc: {
+      en: 'Golden grated-potato pancake finished with aromatic truffle oil and flaky sea salt.',
+      zh: '金黄酥脆的手工擦丝土豆饼，淋上松露油与海盐提香。',
+      ja: 'すりおろしたじゃがいもをカリッと焼き上げ、トリュフオイルと海塩で仕上げました。',
+      fr: 'Galette dorée de pommes de terre râpées, huile de truffe et fleur de sel.',
+      es: 'Tortilla dorada de patata rallada con aceite de trufa y sal marina en escamas.',
+      de: 'Goldbrauner Kartoffelpuffer, verfeinert mit Trüffelöl und Meersalzflocken.',
+      ko: '채 썬 감자를 노릇하게 구워 트러플 오일과 말돈 소금으로 풍미를 더한 별미전.'
+    }
+  },
+  {
+    id: '07', cat: 'main', price: '₩26,000', ko: '간장게장 정식', photo: null,
+    sig: true, spice: 0, allergens: ['sea', 'soy', 'sesame'],
+    name: {
+      en: 'Soy-marinated Crab Set', zh: '酱油蟹定食', ja: 'カンジャンケジャン定食',
+      fr: 'Crabe Mariné à la Sauce Soja', es: 'Cangrejo Marinado en Soja', de: 'Soja-marinierte Krabbe (Menü)', ko: '간장게장 정식'
+    },
+    desc: {
+      en: 'Blue crab cured in aged soy sauce, served with warm rice and toasted seaweed.',
+      zh: '精选梭子蟹以陈酿酱油生腌入味，搭配热米饭与烤海苔享用。',
+      ja: '新鮮なワタリガニを特製醤油ダレに漬け込んだ贅沢定食。温かいご飯と焼き海苔付き。',
+      fr: 'Crabe bleu mariné dans une sauce soja vieillie, servi avec riz chaud et algues grillées.',
+      es: 'Cangrejo azul curado en salsa de soja añeja, servido con arroz tibio y alga tostada.',
+      de: 'Blaue Krabbe in gereifter Sojasauce mariniert, serviert mit warmem Reis und geröstetem Seetang.',
+      ko: '국내산 암꽃게를 비법 간장에 숙성해 갓 지은 밥과 구운 김을 곁들여 먹는 프리미엄 정식.'
+    }
+  },
+  {
+    id: '08', cat: 'dessert', price: '₩6,000', ko: '인절미 아이스크림', photo: 'photos/kr-06-injeolmi.png',
+    sig: false, spice: 0, allergens: ['dairy', 'soy', 'veg'],
+    name: {
+      en: 'Injeolmi Ice Cream', zh: '黄豆粉年糕冰淇淋', ja: 'きなこ餅アイスクリーム',
+      fr: 'Glace Injeolmi (Poudre de Soja & Mochi)', es: 'Helado Injeolmi (Mochi y Soja)', de: 'Injeolmi-Eis (Mochi & Sojamehl)', ko: '인절미 아이스크림'
+    },
+    desc: {
+      en: 'Chewy rice cake and roasted soybean powder over creamy milk ice cream.',
+      zh: '浓郁牛奶冰淇淋配软糯年糕与烘焙黄豆粉，香甜不腻。',
+      ja: '濃厚ミルクアイスに香ばしいきなこともちもちのお餅をトッピング。',
+      fr: 'Glace au lait crémeuse garnie de gâteau de riz moelleux et poudre de soja torréfié.',
+      es: 'Helado cremoso de leche con pastel de arroz tierno y polvo de soja tostada.',
+      de: 'Cremiges Milcheis mit zähem Reiskuchen und geröstetem Sojamehl.',
+      ko: '고소한 콩고물과 쫀득한 인절미 떡을 얹은 진한 우유 아이스크림.'
+    }
+  }
+];
+
+let currentLang = sessionStorage.getItem('ongi_lang') || '';
+let currentCat = 'all';
+
+function chiliSVG(filled) {
+  const color = filled ? 'var(--chili-on)' : 'var(--chili-off)';
+  return `<svg class="chili" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M16.5 4.2C17.2 3.1 18.4 2.5 19.6 2.7" stroke="${filled ? '#3A8E3D' : color}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M16.8 5.2C14.8 4.9 12.9 6.2 12.1 8.1C11.1 10.6 9.5 13.7 6.2 16.2C4.7 17.3 4.3 19.1 5.3 20.1C6.4 21.2 8.7 20.8 10.8 19.1C14.5 16.1 17.3 11.7 18.2 7.8C18.5 6.5 17.9 5.4 16.8 5.2Z"
+      fill="${filled ? color : 'none'}" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function renderSpice(level) {
+  let html = '<span class="spice-box">';
+  for (let i = 0; i < 3; i++) html += chiliSVG(i < level);
+  html += '</span>';
+  return html;
+}
+
+function renderLanding() {
+  const grid = document.getElementById('landingLangGrid');
+  grid.innerHTML = LANGUAGES.map(l => `
+    <button class="lang-btn ${l.full ? 'full-row' : ''}" type="button" onclick="selectLanguage('${l.code}')">
+      <span class="lang-flag">${l.flag}</span>
+      <span class="lang-names">
+        <span class="lang-native">${l.native}</span>
+        <span class="lang-sub">${l.sub}</span>
+      </span>
+    </button>
+  `).join('');
+}
+
+function selectLanguage(code) {
+  currentLang = code;
+  sessionStorage.setItem('ongi_lang', code);
+  document.documentElement.lang = code;
+  document.getElementById('landingScreen').classList.add('hidden');
+  document.getElementById('menuScreen').classList.remove('hidden');
+  document.getElementById('langBackdrop').classList.add('hidden');
+  renderMenu();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderMenu() {
+  const t = UI[currentLang] || UI.en;
+  const langObj = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES[0];
+  document.getElementById('topSub').textContent = t.sub;
+  document.getElementById('currentLangFlag').textContent = langObj.flag;
+  document.getElementById('currentLangName').textContent = langObj.native;
+  document.getElementById('heroHint').textContent = t.hint;
+
+  document.getElementById('spiceLegend').innerHTML = `
+    <span>${renderSpice(1)} ${t.spiceNames[1]}</span>
+    <span>${renderSpice(3)} ${t.spiceNames[3]}</span>
+  `;
+
+  const cats = Object.entries(t.cats);
+  document.getElementById('categoryTabs').innerHTML = cats.map(([k, label]) => `
+    <button class="tab ${currentCat === k ? 'active' : ''}" type="button" onclick="selectCat('${k}')">${label}</button>
+  `).join('');
+
+  const items = currentCat === 'all' ? DISHES : DISHES.filter(d => d.cat === currentCat);
+  document.getElementById('menuGrid').innerHTML = items.map(d => {
+    const media = d.photo
+      ? `<img src="${d.photo}" alt="${d.name[currentLang]}" loading="lazy">`
+      : `<div class="card-no-photo"><span class="num">${d.id}</span><span>${d.ko}</span></div>`;
+    const chips = d.allergens.map(a => `<span class="chip">${t.allergens[a]}</span>`).join('');
+    return `
+      <article class="card" onclick="openDish('${d.id}')">
+        <div class="card-media">
+          ${media}
+          ${d.sig ? `<span class="badge-sig">${t.sig}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div>
+              <h3 class="dish-title">${d.name[currentLang]}</h3>
+              ${currentLang !== 'ko' ? `<div class="dish-ko">${d.ko}</div>` : ''}
+            </div>
+            <div class="dish-price">${d.price}</div>
+          </div>
+          <p class="dish-desc">${d.desc[currentLang]}</p>
+          <div class="card-meta">
+            <div class="allergens">${chips}</div>
+            ${renderSpice(d.spice)}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function selectCat(cat) {
+  currentCat = cat;
+  renderMenu();
+}
+
+function openDish(id) {
+  const d = DISHES.find(x => x.id === id);
+  if (!d) return;
+  const t = UI[currentLang] || UI.en;
+  const sheet = document.getElementById('dishSheet');
+  const chips = d.allergens.map(a => `<span class="chip">${t.allergens[a]}</span>`).join('');
+  sheet.innerHTML = `
+    ${d.photo ? `<img class="sheet-img" src="${d.photo}" alt="${d.name[currentLang]}">` : ''}
+    <div class="sheet-content">
+      <div class="sheet-head">
+        <div>
+          <h2>${d.name[currentLang]}</h2>
+          <div class="dish-ko" style="margin-top:4px;">${d.ko} · <strong style="color:var(--accent)">${d.price}</strong></div>
+        </div>
+        <button class="close-btn" type="button" onclick="closeDish()">✕</button>
+      </div>
+      <p class="dish-desc" style="margin:12px 0 14px;font-size:14.5px;">${d.desc[currentLang]}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">${t.allergenLabel}</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);">${renderSpice(d.spice)} ${t.spiceNames[d.spice]}</span>
+      </div>
+      <div class="allergens">${chips}</div>
+      <div class="staff-card">
+        <div class="staff-label">${t.staffLabel}</div>
+        <div class="staff-ko">"${d.ko} 주세요"</div>
+        <div class="staff-sub">${t.staffPrompt}: ${d.ko} (${d.price})</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('dishBackdrop').classList.remove('hidden');
+}
+
+function closeDish() {
+  document.getElementById('dishBackdrop').classList.add('hidden');
+}
+
+document.getElementById('dishBackdrop').addEventListener('click', (e) => {
+  if (e.target.id === 'dishBackdrop') closeDish();
+});
+
+document.getElementById('openLangModal').addEventListener('click', () => {
+  document.getElementById('modalLangList').innerHTML = LANGUAGES.map(l => `
+    <button class="lang-row ${l.code === currentLang ? 'active' : ''}" type="button" onclick="selectLanguage('${l.code}')">
+      <span>${l.flag} &nbsp;${l.native}</span>
+      <span style="font-size:12px;opacity:0.75;">${l.sub}</span>
+    </button>
+  `).join('');
+  document.getElementById('langBackdrop').classList.remove('hidden');
+});
+
+document.getElementById('closeLangModal').addEventListener('click', () => {
+  document.getElementById('langBackdrop').classList.add('hidden');
+});
+document.getElementById('langBackdrop').addEventListener('click', (e) => {
+  if (e.target.id === 'langBackdrop') document.getElementById('langBackdrop').classList.add('hidden');
+});
+
+renderLanding();
+if (currentLang && UI[currentLang]) {
+  selectLanguage(currentLang);
+}
+</script>
+</body>
+</html>
