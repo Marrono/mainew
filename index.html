@@ -4,18 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MAINEW — 다국어 QR 메뉴판</title>
-<meta name="description" content="MAINEW — 7개 언어로 동작하는 사진 QR 메뉴판. 외국인 손님이 자기 언어로 메뉴를 읽고, 알레르기 정보까지 확인합니다." />
+<meta name="description" content="MAINEW — 7개 언어로 동작하는 사진 QR 메뉴판. 제작 매장 목록과 패키지 안내." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B84225'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23FAF7F2' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
-    --bg:#FAF7F2; --surface:#FFFFFF; --text:#1E1A16; --muted:#6C635A;
-    --border:rgba(30,26,22,.10); --accent:#B84225; --gold:#9A7234;
+    --bg:#FAF7F2; --surface:#FFFFFF; --surface-2:#F3EDE3; --text:#1E1A16; --muted:#6C635A;
+    --border:rgba(30,26,22,.10); --accent:#B84225; --gold:#9A7234; --ok:#2F7A46;
     --shadow:0 10px 30px rgba(30,26,22,.07);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#151311; --surface:#1F1C18; --text:#F5EFE6; --muted:#A99E92;
-      --border:rgba(245,239,230,.13); --accent:#E06343; --gold:#D4AA63;
+      --bg:#151311; --surface:#1F1C18; --surface-2:#28231E; --text:#F5EFE6; --muted:#A99E92;
+      --border:rgba(245,239,230,.13); --accent:#E06343; --gold:#D4AA63; --ok:#7BC28E;
       --shadow:0 12px 34px rgba(0,0,0,.42);
     }
   }
@@ -25,9 +25,10 @@
     background:var(--bg); color:var(--text); min-height:100dvh;
     font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',sans-serif;
     line-height:1.55; display:flex; flex-direction:column;
-    padding:26px 20px calc(26px + env(safe-area-inset-bottom));
+    padding:24px 20px calc(26px + env(safe-area-inset-bottom));
   }
-  .wrap{width:100%;max-width:760px;margin:0 auto;flex:1;display:flex;flex-direction:column}
+  .wrap{width:100%;max-width:860px;margin:0 auto;flex:1;display:flex;flex-direction:column}
+  .hidden{display:none !important}
 
   /* ---- top bar ---- */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -40,54 +41,135 @@
   .topbar .tag{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
 
   /* ---- hero ---- */
-  .hero{padding:clamp(46px,11vh,96px) 0 0;text-align:center}
+  .hero{padding:clamp(26px,5vh,44px) 0 0;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
   .wordmark{
     margin:0;font-family:'Bodoni Moda','Times New Roman',Georgia,serif;
-    font-size:clamp(46px,13vw,86px);font-weight:700;line-height:.94;letter-spacing:.08em;
-    text-indent:.08em;
+    font-size:clamp(34px,7.4vw,50px);font-weight:700;line-height:.98;letter-spacing:.07em;
+    text-indent:.07em;
   }
   .wordmark .e{color:var(--accent)}
-  .rule{
-    width:44px;height:1px;background:var(--gold);opacity:.55;margin:22px auto 20px;
-  }
-  .lede{margin:0 auto;max-width:34ch;font-size:clamp(15px,3.6vw,17px);color:var(--text)}
-  .lede strong{font-weight:600}
-  .lede .sub{display:block;margin-top:8px;font-size:clamp(13px,3.2vw,14px);color:var(--muted)}
-  .langs{
-    margin:22px 0 0;font-size:11.5px;letter-spacing:.08em;color:var(--muted);
-  }
-  .langs span{white-space:nowrap}
-  .langs .dot{opacity:.45;margin:0 7px}
+  .hero .lede{margin:0;font-size:13px;color:var(--muted);max-width:46ch;padding-bottom:5px}
+  .hero .lede strong{font-weight:600;color:var(--text)}
+  .hero .lede .sub{display:block;margin-top:2px;font-size:11.5px}
 
-  /* ---- demo card ---- */
+  /* ---- section label ---- */
   .section-label{
-    margin:clamp(38px,8vh,64px) 0 12px;font-size:10.5px;letter-spacing:.18em;
+    margin:0;font-size:10.5px;letter-spacing:.18em;
     text-transform:uppercase;color:var(--muted);font-weight:700;
   }
-  .card{
-    display:flex;align-items:stretch;gap:0;overflow:hidden;text-decoration:none;color:inherit;
-    background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);
-    transition:transform .18s ease, box-shadow .18s ease;
+
+  /* ---- directory tools ---- */
+  .dir-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    margin:clamp(28px,5vh,42px) 0 12px;
   }
-  .card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(30,26,22,.12)}
-  .card .thumb{
-    flex:0 0 40%;max-width:220px;background:#E9E1D5;position:relative;min-height:150px;
+  .dir-count{font-size:11px;color:var(--muted);white-space:nowrap}
+  .dir-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+  .search{position:relative;flex:1 1 240px;min-width:0}
+  .search svg{
+    position:absolute;left:13px;top:50%;transform:translateY(-50%);
+    width:15px;height:15px;color:var(--muted);pointer-events:none;
+  }
+  .search input{
+    width:100%;padding:11px 15px 11px 36px;border-radius:999px;appearance:none;
+    border:1px solid var(--border);background:var(--surface);color:var(--text);
+    font:inherit;font-size:13.5px;outline:none;
+    transition:border-color .14s ease;
+  }
+  .search input::placeholder{color:var(--muted)}
+  .search input:focus{border-color:var(--accent)}
+  .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{
+    appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--muted);
+    border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:600;
+    white-space:nowrap;cursor:pointer;flex-shrink:0;
+    transition:background .14s ease,border-color .14s ease,color .14s ease;
+  }
+  .fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---- directory table ---- */
+  .dir{
+    width:100%;border-collapse:separate;border-spacing:0;
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .dir thead th{
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    font-weight:700;text-align:left;padding:11px 14px;white-space:nowrap;
+    background:color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+    border-bottom:1px solid var(--border);
+  }
+  .dir tbody td{
+    padding:13px 14px;font-size:13px;vertical-align:middle;
+    border-bottom:1px solid var(--border);
+  }
+  .dir tbody tr:last-child td{border-bottom:none}
+  .dir tbody tr:hover{background:color-mix(in srgb, var(--accent) 4%, var(--surface))}
+
+  .store{display:flex;align-items:center;gap:11px;min-width:0}
+  .store .thumb{
+    width:40px;height:40px;flex:0 0 40px;border-radius:10px;
     background-image:url('cover.jpg');background-size:cover;background-position:center;
+    background-color:#E9E1D5;border:1px solid var(--border);
   }
-  @media (prefers-color-scheme: dark){ .card .thumb{background:#2A251F} }
-  .card .body{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
-  .card .kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
-  .card h2{margin:0;font-family:'Hahmlet','Noto Serif KR',Georgia,serif;font-size:clamp(19px,4.6vw,22px);font-weight:700;letter-spacing:.01em}
-  .card p{margin:0;font-size:13.5px;color:var(--muted)}
-  .card .go{
-    margin-top:10px;display:inline-flex;align-items:center;gap:8px;
-    font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em;
+  .store .names{min-width:0}
+  .store b{
+    display:block;font-size:13.5px;font-weight:700;letter-spacing:.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .card .go .arrow{transition:transform .18s ease}
-  .card:hover .go .arrow{transform:translateX(3px)}
-  @media (max-width:520px){
-    .card{flex-direction:column}
-    .card .thumb{flex:none;max-width:none;min-height:170px;width:100%}
+  .store span{
+    display:block;font-size:10px;letter-spacing:.09em;color:var(--muted);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .client{font-size:12.5px;color:var(--muted)}
+  .cat{font-size:12.5px}
+  .langs{font-size:12.5px;white-space:nowrap}
+  .langs b{font-weight:700}
+  .cell-action{white-space:normal}
+  .action-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ok)}
+  .status i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block}
+  .status.soon{color:var(--muted)}
+  .go-link{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.01em;
+  }
+  .go-link .arrow{transition:transform .18s ease}
+  .go-link:hover .arrow{transform:translateX(3px)}
+
+  .dir-note{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+  .dir-empty{
+    margin:0;padding:26px 18px;text-align:center;font-size:12.5px;color:var(--muted);
+    border:1px dashed var(--border);border-radius:16px;background:var(--surface);
+  }
+
+  /* ---- mobile: table -> list cards ---- */
+  @media (max-width:720px){
+    .dir{background:transparent;border:none;box-shadow:none;border-radius:0}
+    .dir thead{display:none}
+    .dir tbody{display:grid;gap:10px}
+    .dir tbody tr{
+      display:block;background:var(--surface);border:1px solid var(--border);
+      border-radius:16px;padding:14px 16px 12px;box-shadow:var(--shadow);
+    }
+    .dir tbody tr:hover{background:var(--surface)}
+    .dir tbody td{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:5px 0;border-bottom:none;font-size:12.5px;
+    }
+    .dir tbody td::before{
+      content:attr(data-label);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;flex:0 0 auto;
+    }
+    .dir tbody td.cell-store{
+      padding:0 0 11px;margin-bottom:5px;border-bottom:1px dashed var(--border);
+    }
+    .dir tbody td.cell-store::before{display:none}
+    .dir tbody td.cell-action::before{display:none}
+    .dir tbody td.cell-action{padding-top:11px;margin-top:5px;border-top:1px dashed var(--border)}
+    .action-row{width:100%}
+    .store .thumb{width:42px;height:42px;flex:0 0 42px}
   }
 
   /* ---- feature strip ---- */
@@ -95,12 +177,13 @@
   .feature{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:13px 14px}
   .feature b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.01em}
   .feature span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.45}
-  @media (max-width:520px){ .features{grid-template-columns:1fr} }
+  @media (max-width:560px){ .features{grid-template-columns:1fr} }
 
   /* ---- pricing ---- */
+  .pricing-head{margin:clamp(34px,7vh,54px) 0 12px}
   .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch}
   .plan{
-    position:relative;display:flex;flex-direction:column;gap:0;
+    position:relative;display:flex;flex-direction:column;
     border:1px solid var(--border);border-radius:16px;background:var(--surface);
     padding:18px 16px 16px;
   }
@@ -110,11 +193,20 @@
     background:var(--accent);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.1em;
   }
   .plan .name{font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--gold)}
-  .plan .price{margin-top:7px;font-family:'Bodoni Moda','Times New Roman',Georgia,serif;font-size:23px;font-weight:700;line-height:1.1;letter-spacing:.01em}
+  .plan .price{
+    margin-top:7px;font-family:'Bodoni Moda','Times New Roman',Georgia,serif;
+    font-size:23px;font-weight:700;line-height:1.1;letter-spacing:.01em;
+  }
   .plan .price small{font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
-  .plan ul{margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--border);list-style:none;display:grid;gap:5px}
+  .plan ul{
+    margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--border);
+    list-style:none;display:grid;gap:5px;
+  }
   .plan li{font-size:12px;color:var(--muted);line-height:1.45;padding-left:10px;position:relative}
-  .plan li::before{content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.7}
+  .plan li::before{
+    content:'';position:absolute;left:0;top:.55em;width:3px;height:3px;
+    border-radius:50%;background:var(--gold);opacity:.7;
+  }
   .pricing-note{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 
   .cta-wrap{margin:22px 0 0;text-align:center}
@@ -148,32 +240,51 @@
 
   <div class="topbar">
     <span class="badge"><i></i>Multilingual QR Menu</span>
-    <span class="tag">Sample</span>
+    <span class="tag">Manager View</span>
   </div>
 
   <header class="hero">
     <h1 class="wordmark">MAIN<span class="e">E</span>W</h1>
-    <div class="rule"></div>
     <p class="lede">
-      손님이 자기 언어로 읽는 <strong>사진 QR 메뉴판</strong>
+      <strong>제작 매장 관리 목록</strong> — 손님이 자기 언어로 읽는 사진 QR 메뉴판
       <span class="sub">7개 언어 · 사진 · 알레르기 표시 · 주문 확인 카드</span>
-    </p>
-    <p class="langs">
-      <span>한국어</span><span class="dot">·</span><span>English</span><span class="dot">·</span><span>中文</span><span class="dot">·</span><span>日本語</span><span class="dot">·</span><span>Français</span><span class="dot">·</span><span>Español</span><span class="dot">·</span><span>Deutsch</span>
     </p>
   </header>
 
-  <p class="section-label">매장 메뉴판</p>
+  <div class="dir-head">
+    <p class="section-label">제작 매장</p>
+    <span class="dir-count" id="dirCount"></span>
+  </div>
 
-  <a class="card" href="ongi-hansang/">
-    <div class="thumb" role="img" aria-label="온기한상 대표 메뉴"></div>
-    <div class="body">
-      <div class="kicker">Korean Dining · Seoul</div>
-      <h2>온기한상</h2>
-      <p>서울 모던 한식 다이닝 — 8개 메뉴 · 7개 언어 사진 메뉴판</p>
-      <span class="go">메뉴판 열기 <span class="arrow">→</span></span>
+  <div class="dir-tools">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <input id="dirSearch" type="search" autocomplete="off" placeholder="상호명·의뢰자·카테고리 검색" aria-label="제작 매장 검색" />
     </div>
-  </a>
+    <div class="filters" id="dirFilters" role="group" aria-label="카테고리 필터"></div>
+  </div>
+
+  <table class="dir" id="dirTable">
+    <thead>
+      <tr>
+        <th scope="col">상호명</th>
+        <th scope="col">의뢰자 / 구분</th>
+        <th scope="col">카테고리</th>
+        <th scope="col">지원 언어</th>
+        <th scope="col">상태 · 바로가기</th>
+      </tr>
+    </thead>
+    <tbody id="dirBody"></tbody>
+  </table>
+
+  <p class="dir-empty hidden" id="dirEmpty">해당 조건의 매장이 없습니다. 검색어나 카테고리를 바꿔 보세요.</p>
+
+  <p class="dir-note">
+    의뢰자 표기는 닉네임·마스킹으로 관리합니다. 실제 고객의 이름·연락처는 이 목록에 그대로 노출하지 않습니다.
+  </p>
 
   <div class="features">
     <div class="feature"><b>언어 자동 전환</b><span>손님이 언어를 고르면 메뉴·설명·알레르기가 모두 그 언어로</span></div>
@@ -181,7 +292,9 @@
     <div class="feature"><b>직원에게 보여주기</b><span>주문 확인 카드로 말이 통하지 않아도 주문</span></div>
   </div>
 
-  <p class="section-label">패키지 안내</p>
+  <div class="pricing-head">
+    <p class="section-label">패키지 안내</p>
+  </div>
 
   <div class="pricing">
     <div class="plan">
@@ -232,5 +345,108 @@
   </footer>
 
 </div>
+
+<script>
+/* 제작 매장 목록. 새 매장은 이 배열에 한 줄 추가하면 목록·검색·필터에 자동 반영됩니다.
+   client 값은 개인정보 보호를 위해 닉네임·마스킹 표기를 사용하세요. */
+const STORES = [
+  {
+    name: '온기한상',
+    nameEn: 'ONGI HANSANG',
+    client: '공식 샘플 데모',
+    category: 'korean',
+    categoryLabel: '한식 다이닝',
+    langs: '7개국어',
+    langsCount: 7,
+    status: 'live',
+    href: 'ongi-hansang/',
+    thumb: 'cover.jpg',
+    note: '서울 · 8개 메뉴'
+  }
+];
+
+const CATEGORIES = [
+  { key: 'all', label: '전체' },
+  { key: 'korean', label: '한식' },
+  { key: 'cafe', label: '카페·디저트' },
+  { key: 'etc', label: '기타' }
+];
+
+let dirCat = 'all';
+let dirQuery = '';
+
+function esc(v) {
+  return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderFilters() {
+  const box = document.getElementById('dirFilters');
+  box.innerHTML = CATEGORIES.map(c => `
+    <button class="fchip" type="button" data-cat="${c.key}" aria-pressed="${String(dirCat === c.key)}">${esc(c.label)}</button>
+  `).join('');
+  box.querySelectorAll('.fchip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      dirCat = btn.dataset.cat;
+      renderFilters();
+      renderDir();
+    });
+  });
+}
+
+function rowHTML(s) {
+  const status = s.status === 'live'
+    ? '<span class="status"><i></i>라이브</span>'
+    : '<span class="status soon"><i></i>준비 중</span>';
+  const langs = s.langsCount
+    ? `<b>${esc(s.langsCount)}</b>개국어`
+    : esc(s.langs);
+  return `
+    <tr>
+      <td class="cell-store" data-label="상호명">
+        <div class="store">
+          <div class="thumb" style="background-image:url('${esc(s.thumb)}')" role="img" aria-label="${esc(s.name)} 대표 사진"></div>
+          <div class="names">
+            <b>${esc(s.name)} ${esc(s.nameEn)}</b>
+            <span>${esc(s.note || '')}</span>
+          </div>
+        </div>
+      </td>
+      <td data-label="의뢰자 / 구분"><span class="client">${esc(s.client)}</span></td>
+      <td data-label="카테고리"><span class="cat">${esc(s.categoryLabel)}</span></td>
+      <td data-label="지원 언어"><span class="langs">${langs}</span></td>
+      <td class="cell-action" data-label="상태 · 바로가기">
+        <div class="action-row">
+          ${status}
+          <a class="go-link" href="${esc(s.href)}">메뉴판 열기 <span class="arrow">→</span></a>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+function renderDir() {
+  const q = dirQuery.trim().toLowerCase();
+  const rows = STORES.filter(s => {
+    const catOk = dirCat === 'all' || s.category === dirCat;
+    if (!catOk) return false;
+    if (!q) return true;
+    const hay = [s.name, s.nameEn, s.client, s.categoryLabel, s.note].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  document.getElementById('dirBody').innerHTML = rows.map(rowHTML).join('');
+  document.getElementById('dirCount').textContent = `총 ${STORES.length}개 매장`;
+  document.getElementById('dirTable').classList.toggle('hidden', rows.length === 0);
+  document.getElementById('dirEmpty').classList.toggle('hidden', rows.length > 0);
+}
+
+document.getElementById('dirSearch').addEventListener('input', (e) => {
+  dirQuery = e.target.value;
+  renderDir();
+});
+
+renderFilters();
+renderDir();
+</script>
 </body>
 </html>
